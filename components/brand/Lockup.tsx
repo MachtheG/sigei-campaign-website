@@ -23,7 +23,7 @@ export function Lockup({
         <span
           className={cn(
             "font-display font-semibold tracking-[0.06em] uppercase",
-            size === "lg" ? "text-3xl" : "text-xl sm:text-[1.375rem]",
+            size === "lg" ? "text-3xl" : "text-lg sm:text-[1.375rem]",
             dark ? "text-white" : "text-green-deep",
           )}
         >
@@ -31,7 +31,7 @@ export function Lockup({
         </span>
         <span
           className={cn(
-            "mt-1.5 text-[0.6875rem] font-semibold tracking-[0.2em] whitespace-nowrap uppercase",
+            "mt-1.5 text-[0.625rem] font-semibold tracking-[0.1em] whitespace-nowrap uppercase sm:text-[0.6875rem] sm:tracking-[0.2em]",
             dark ? "text-yellow" : "text-brick",
           )}
         >

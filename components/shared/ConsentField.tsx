@@ -29,7 +29,7 @@ export function ConsentField({
         </span>
       </label>
       {error && (
-        <p role="alert" className="mt-1 text-sm font-semibold text-red-700 dark:text-red-300">
+        <p role="alert" className="text-brick mt-1 text-sm font-semibold">
           {error}
         </p>
       )}

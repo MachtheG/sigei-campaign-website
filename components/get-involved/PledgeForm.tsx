@@ -78,7 +78,7 @@ export function PledgeForm() {
       <Honeypot register={register("website")} />
       <ConsentField register={register("consent")} error={err("consent")} />
       {(state === "error" || state === "rate") && (
-        <p role="alert" className="font-semibold text-red-700 dark:text-red-300">
+        <p role="alert" className="text-brick font-semibold">
           {t(state === "rate" ? "errors.rate" : "errors.server")}
         </p>
       )}

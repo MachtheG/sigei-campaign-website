@@ -62,7 +62,11 @@ export default function OversightChartBody() {
       <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
         {PILLARS.map((p) => (
           <li key={p} className="inline-flex items-center gap-2">
-            <span aria-hidden className="size-3" style={{ background: PILLAR_COLORS[p] }} />
+            <span
+              aria-hidden
+              className="border-iron/40 size-3 border"
+              style={{ background: PILLAR_COLORS[p] }}
+            />
             {t(`pillars.${p}`)}
           </li>
         ))}

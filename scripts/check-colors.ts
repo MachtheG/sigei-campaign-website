@@ -20,7 +20,7 @@ const PALETTE = [
   "#ece6d6",
 ];
 const DEFAULTS =
-  "black|slate|gray|zinc|neutral|stone|red|orange|amber|lime|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|(?:yellow|green)-\\d{2,3}";
+  "black|(?:slate|gray|zinc|neutral|stone|red|orange|amber|lime|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(?:-\\d{2,3})?|(?:yellow|green)-\\d{2,3}";
 const RETIRED =
   "ink|ink-deep|paper|forest|forest-2|ember|ember-text|ember-bright|uda|brand|brand-2|on-brand|link|accent|on-accent|surface|line|fg|bg|clay|deep";
 const CLASS = new RegExp(

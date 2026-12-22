@@ -11,7 +11,11 @@ export function PillarChip({ pillar, className }: { pillar: PillarId; className?
       style={{ background: `color-mix(in srgb, ${PILLAR_COLORS[pillar]} 18%, transparent)` }}
       className={cn("inline-flex items-center gap-2 px-3 py-1 text-sm font-semibold", className)}
     >
-      <span aria-hidden className="size-2.5" style={{ background: PILLAR_COLORS[pillar] }} />
+      <span
+        aria-hidden
+        className="border-iron/40 size-2.5 rounded-full border"
+        style={{ background: PILLAR_COLORS[pillar] }}
+      />
       {t(pillar)}
     </span>
   );

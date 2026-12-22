@@ -30,7 +30,7 @@ export function RecordDetail({ event }: { event: RecordEvent }) {
           <div>
             <Link
               href="/record"
-              className="press text-yellow -ml-2 inline-flex min-h-11 items-center px-2 font-semibold"
+              className="press text-green decoration-yellow -ml-2 inline-flex min-h-11 items-center px-2 font-semibold underline decoration-2 underline-offset-4"
             >
               ← {t("back")}
             </Link>

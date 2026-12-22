@@ -26,10 +26,7 @@ export function SourceBadge({
           tone === "light" ? "text-white/90 hover:bg-white/10" : "text-green hover:bg-iron/5",
         )}
       >
-        <span
-          aria-hidden
-          className={cn("size-2", anyUnverified ? "bg-yellow" : "bg-emerald-500")}
-        />
+        <span aria-hidden className={cn("size-2", anyUnverified ? "bg-yellow" : "bg-green")} />
         {t("label")}
         <span className="text-xs opacity-85">({list.length})</span>
       </summary>

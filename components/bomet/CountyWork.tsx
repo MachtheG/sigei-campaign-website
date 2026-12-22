@@ -18,7 +18,7 @@ export function CountyWork({ name }: { name: string }) {
           </li>
         ))}
       </ul>
-      <div className="border-line mt-12 rounded-md border border-dashed p-6">
+      <div className="border-rule mt-12 border border-dashed p-6">
         <h3 className="t-h3">{t("workTitle", { name })}</h3>
         <p className="mt-2 font-semibold">{t("workPlaceholder")}</p>
       </div>

@@ -10,11 +10,7 @@ export function PartyRole() {
       aria-labelledby="pt-role"
       className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20 lg:px-8"
     >
-      <SenatorImage
-        id="events-rally"
-        sizes="(min-width: 768px) 50vw, 100vw"
-        className="rounded-md"
-      />
+      <SenatorImage id="events-rally" sizes="(min-width: 768px) 50vw, 100vw" className="" />
       <div>
         <h2 id="pt-role" className="t-h2">
           {t("title")}

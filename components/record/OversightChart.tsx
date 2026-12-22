@@ -16,7 +16,7 @@ export function OversightChart() {
   const ref = useRef<HTMLDivElement>(null);
   const near = useInView(ref, { once: true, margin: "400px 0px" });
   return (
-    <section aria-labelledby="rec-oversight" className="cv bg-surface">
+    <section aria-labelledby="rec-oversight" className="cv bg-soft">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
         <SectionHeading
           id="rec-oversight"

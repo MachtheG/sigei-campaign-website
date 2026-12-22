@@ -16,7 +16,7 @@ export function LetterFromSenator() {
               {t("title")}
             </h2>
           </div>
-          <p className="bg-accent text-on-accent mt-3 inline-block rounded-full px-3 py-1 text-sm font-extrabold">
+          <p className="bg-yellow text-iron mt-3 inline-block px-3 py-1 text-sm font-semibold">
             {d("badge")}: {t("draft")}
           </p>
           <div className="mt-6 space-y-4 text-lg">
@@ -24,14 +24,14 @@ export function LetterFromSenator() {
             <p>{t("p1")}</p>
             <p>{t("p2")}</p>
             <p>{t("p3")}</p>
-            <p className="font-display text-2xl font-bold">{t("signoff")}</p>
+            <p className="font-display text-2xl font-semibold">{t("signoff")}</p>
             <p className="text-muted text-sm font-semibold">{t("signature")}</p>
           </div>
         </div>
         <SenatorImage
           id="portrait-formal"
           sizes="(min-width: 768px) 256px, 60vw"
-          className="w-3/5 rounded-md md:w-full"
+          className="w-3/5 md:w-full"
           compact
         />
       </div>

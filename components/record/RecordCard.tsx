@@ -12,7 +12,7 @@ export function RecordCard({ event }: { event: RecordEvent }) {
   const locale = useLocale();
   const t = useTranslations("record.cards");
   return (
-    <article className="bg-surface flex flex-col overflow-hidden rounded-md">
+    <article className="bg-soft flex flex-col overflow-hidden">
       <SenatorImage
         id={event.photoId}
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -26,7 +26,7 @@ export function RecordCard({ event }: { event: RecordEvent }) {
             {formatDate(event.date, locale, event.datePrecision)}
           </time>
         </div>
-        <h3 className="mt-3 text-xl leading-tight font-bold">
+        <h3 className="mt-3 text-xl leading-tight font-semibold">
           <Link
             href={`/record/${event.slug}`}
             className="inline-flex min-h-11 items-center hover:underline focus-visible:underline"
@@ -38,7 +38,7 @@ export function RecordCard({ event }: { event: RecordEvent }) {
         <div className="mt-auto flex flex-wrap items-center justify-between gap-1 pt-3">
           <Link
             href={`/record/${event.slug}`}
-            className="press text-link inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+            className="press text-green inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
           >
             {t("read")} →
           </Link>

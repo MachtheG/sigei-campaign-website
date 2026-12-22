@@ -32,7 +32,7 @@ export function ConstituencyMap() {
             viewBox="0 0 100 100"
             role="group"
             aria-label={t("title")}
-            className="bg-surface w-full rounded-md"
+            className="bg-soft w-full"
           >
             {constituencies.map((c) => {
               const active = sel === c.id;
@@ -47,19 +47,19 @@ export function ConstituencyMap() {
                   onKeyDown={(e) =>
                     (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setSel(c.id))
                   }
-                  className="cursor-pointer outline-none [&:focus-visible>rect]:stroke-[var(--accent)] [&:focus-visible>rect]:[stroke-width:1.2]"
+                  className="cursor-pointer outline-none [&:focus-visible>rect]:stroke-[var(--yellow)] [&:focus-visible>rect]:[stroke-width:1.2]"
                 >
                   <rect
                     x={c.x - 15}
                     y={c.y - 11}
                     width="30"
                     height="22"
-                    rx="7"
+                    rx="0"
                     className={cn(
                       "transition-colors",
                       active
-                        ? "fill-[var(--accent)]"
-                        : "fill-[var(--brand)] hover:fill-[var(--brand-2)]",
+                        ? "fill-[var(--yellow)]"
+                        : "fill-[var(--green-deep)] hover:fill-[var(--green)]",
                     )}
                   />
                   <text
@@ -68,7 +68,7 @@ export function ConstituencyMap() {
                     textAnchor="middle"
                     fontSize="4.4"
                     fontWeight="700"
-                    fill={active ? "#111a16" : "#faf7f0"}
+                    fill={active ? "#22272a" : "#ffffff"}
                     className="pointer-events-none select-none"
                   >
                     {pick(c.name, locale)}
@@ -82,13 +82,13 @@ export function ConstituencyMap() {
           </p>
         </div>
 
-        <div aria-live="polite" className="bg-surface rounded-md p-6 sm:p-8">
+        <div aria-live="polite" className="bg-soft p-6 sm:p-8">
           {current ? (
             <>
-              <h3 className="font-sans text-2xl font-bold tracking-normal">
+              <h3 className="font-sans text-2xl font-semibold tracking-normal">
                 {pick(current.name, locale)}
               </h3>
-              <h4 className="text-muted mt-4 font-sans text-sm font-bold tracking-normal">
+              <h4 className="text-muted mt-4 font-sans text-sm font-semibold tracking-normal">
                 {t("work")}
               </h4>
               <p className="mt-1 font-semibold">{t("workPlaceholder")}</p>
@@ -97,7 +97,7 @@ export function ConstituencyMap() {
           ) : (
             <p className="font-semibold">{t("prompt")}</p>
           )}
-          <h3 className="text-muted mt-6 font-sans text-sm font-bold tracking-normal">
+          <h3 className="text-muted mt-6 font-sans text-sm font-semibold tracking-normal">
             {t("countyWide")}
           </h3>
           {countyWide.length ? (

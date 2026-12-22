@@ -14,14 +14,14 @@ export function OfficeDetails() {
         <dl className="mt-6 space-y-4">
           {rows.map((r) => (
             <div key={r}>
-              <dt className="text-muted text-sm font-bold">{t(`office.${r}`)}</dt>
+              <dt className="text-muted text-sm font-semibold">{t(`office.${r}`)}</dt>
               <dd className="font-semibold">{t(`office.${r}Value`)}</dd>
             </div>
           ))}
         </dl>
       </section>
       <section aria-labelledby="ct-social">
-        <h2 id="ct-social" className="font-display text-2xl font-bold">
+        <h2 id="ct-social" className="font-display text-2xl font-semibold">
           {t("social.title")}
         </h2>
         <ul className="mt-2">
@@ -30,7 +30,7 @@ export function OfficeDetails() {
               href={SOCIALS.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="press text-link inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+              className="press text-green inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
             >
               {f("facebook")} ↗
             </a>
@@ -40,7 +40,7 @@ export function OfficeDetails() {
               href={SOCIALS.x}
               target="_blank"
               rel="noopener noreferrer"
-              className="press text-link inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+              className="press text-green inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
             >
               {f("x")} ↗
             </a>

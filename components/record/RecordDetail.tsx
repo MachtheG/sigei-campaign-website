@@ -25,17 +25,17 @@ export function RecordDetail({ event }: { event: RecordEvent }) {
   ).slice(0, 3);
   return (
     <article>
-      <header className="border-accent bg-bg text-fg border-b-[6px]">
+      <header className="border-yellow text-iron border-b-[6px] bg-white">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 md:py-16 lg:px-8">
           <div>
             <Link
               href="/record"
-              className="press text-accent -ml-2 inline-flex min-h-11 items-center px-2 font-semibold"
+              className="press text-yellow -ml-2 inline-flex min-h-11 items-center px-2 font-semibold"
             >
               ← {t("back")}
             </Link>
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <PillarChip pillar={event.pillar} className="bg-surface" />
+              <PillarChip pillar={event.pillar} className="bg-soft" />
               <time dateTime={event.date} className="text-muted">
                 {formatDate(event.date, locale, event.datePrecision)}
               </time>
@@ -47,7 +47,7 @@ export function RecordDetail({ event }: { event: RecordEvent }) {
             id={event.photoId}
             sizes="(min-width: 768px) 50vw, 100vw"
             priority
-            className="rounded-md"
+            className=""
           />
         </div>
       </header>
@@ -63,7 +63,7 @@ export function RecordDetail({ event }: { event: RecordEvent }) {
           />
         </div>
         <aside>
-          <h2 className="font-sans text-xl font-bold tracking-normal">{t("sources")}</h2>
+          <h2 className="font-sans text-xl font-semibold tracking-normal">{t("sources")}</h2>
           <SourceBadge ids={event.sourceIds} className="mt-2 -ml-3 [&_summary]:text-base" />
         </aside>
       </div>
@@ -78,7 +78,7 @@ export function RecordDetail({ event }: { event: RecordEvent }) {
               key={id}
               id={id}
               sizes="(min-width: 640px) 33vw, 100vw"
-              className="rounded-md"
+              className=""
               ratio="4 / 3"
               compact
             />
@@ -87,7 +87,7 @@ export function RecordDetail({ event }: { event: RecordEvent }) {
       </section>
 
       {related.length > 0 && (
-        <section aria-labelledby="rd-more" className="bg-surface">
+        <section aria-labelledby="rd-more" className="bg-soft">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
             <h2 id="rd-more" className="t-h2">
               {t("more")}
@@ -99,7 +99,7 @@ export function RecordDetail({ event }: { event: RecordEvent }) {
             </div>
             <Link
               href="/record"
-              className={buttonVariants({ size: "lg", variant: "brand", className: "mt-10" })}
+              className={buttonVariants({ size: "lg", variant: "secondary", className: "mt-10" })}
             >
               {t("back")}
             </Link>

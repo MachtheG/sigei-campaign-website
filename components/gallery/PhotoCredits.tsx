@@ -12,7 +12,7 @@ export function PhotoCredits() {
   const t = useTranslations("gallery.credits");
   const locale = useLocale();
   return (
-    <section id="credits" aria-labelledby="gal-credits" className="bg-surface">
+    <section id="credits" aria-labelledby="gal-credits" className="bg-soft">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         <h2 id="gal-credits" className="t-h2">
           {t("title")}
@@ -31,7 +31,7 @@ export function PhotoCredits() {
                       href={p.creditUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-link font-semibold underline underline-offset-4"
+                      className="text-green font-semibold underline underline-offset-4"
                     >
                       {t("source")}
                     </a>

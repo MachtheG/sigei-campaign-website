@@ -13,7 +13,7 @@ export function PromiseVsDelivered() {
   const t = useTranslations("record.promise");
   const locale = useLocale();
   return (
-    <section aria-labelledby="rec-promise" className="cv bg-surface">
+    <section aria-labelledby="rec-promise" className="cv bg-soft">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
         <SectionHeading id="rec-promise" title={t("title")} lead={t("lead")} />
         <div className="mt-10 space-y-4">
@@ -23,16 +23,16 @@ export function PromiseVsDelivered() {
               <article
                 key={slug}
                 data-pillars={e.pillar}
-                className="bg-line grid gap-px overflow-hidden rounded-md md:grid-cols-2"
+                className="bg-rule grid gap-px overflow-hidden md:grid-cols-2"
               >
-                <div className="bg-bg p-6">
-                  <h3 className="text-muted font-sans text-sm font-bold tracking-normal">
+                <div className="bg-white p-6">
+                  <h3 className="text-muted font-sans text-sm font-semibold tracking-normal">
                     {t("promised")}
                   </h3>
                   <p className="mt-2 font-semibold">{t("placeholder")}</p>
                 </div>
-                <div className="bg-bg p-6">
-                  <h3 className="text-muted font-sans text-sm font-bold tracking-normal">
+                <div className="bg-white p-6">
+                  <h3 className="text-muted font-sans text-sm font-semibold tracking-normal">
                     {t("delivered")}
                   </h3>
                   <PillarChip pillar={e.pillar} className="mt-2" />

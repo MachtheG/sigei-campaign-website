@@ -18,7 +18,7 @@ export default function OversightChartBody() {
       <div className="h-72 w-full sm:h-96" role="img" aria-label={t("oversight.chartLabel")}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={rows} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-            <CartesianGrid vertical={false} stroke="var(--line)" />
+            <CartesianGrid vertical={false} stroke="var(--rule)" />
             <XAxis
               dataKey="year"
               tick={{ fill: "var(--muted)", fontSize: 13 }}
@@ -32,12 +32,12 @@ export default function OversightChartBody() {
               tickLine={false}
             />
             <Tooltip
-              cursor={{ fill: "rgba(128,128,128,0.12)" }}
+              cursor={{ fill: "rgb(34 39 42 / 0.06)" }}
               contentStyle={{
                 background: "var(--bg)",
-                border: "1px solid var(--line)",
-                borderRadius: 12,
-                color: "var(--fg)",
+                border: "1px solid var(--rule)",
+                borderRadius: 0,
+                color: "var(--iron)",
               }}
               formatter={(v, name) => [
                 `${v} ${t("oversight.actions")}`,
@@ -50,6 +50,8 @@ export default function OversightChartBody() {
                 dataKey={p}
                 stackId="a"
                 fill={PILLAR_COLORS[p]}
+                stroke="#ffffff"
+                strokeWidth={1}
                 fillOpacity={pillar === "all" || pillar === p ? 1 : 0.15}
                 isAnimationActive={false}
               />
@@ -60,11 +62,7 @@ export default function OversightChartBody() {
       <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
         {PILLARS.map((p) => (
           <li key={p} className="inline-flex items-center gap-2">
-            <span
-              aria-hidden
-              className="size-3 rounded-sm"
-              style={{ background: PILLAR_COLORS[p] }}
-            />
+            <span aria-hidden className="size-3" style={{ background: PILLAR_COLORS[p] }} />
             {t(`pillars.${p}`)}
           </li>
         ))}

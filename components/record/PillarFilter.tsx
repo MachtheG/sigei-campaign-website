@@ -10,7 +10,7 @@ export function PillarFilter() {
   const { pillar, setPillar } = usePillar();
   const options: PillarSel[] = ["all", ...PILLARS];
   return (
-    <div className="border-line bg-bg sticky top-14 z-20 border-b">
+    <div className="border-rule sticky top-14 z-20 border-b bg-white">
       <div
         role="group"
         aria-label={t("filter.label")}
@@ -23,8 +23,8 @@ export function PillarFilter() {
             aria-pressed={pillar === p}
             onClick={() => setPillar(p)}
             className={cn(
-              "press min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold",
-              pillar === p ? "bg-accent text-on-accent" : "bg-surface text-fg hover:bg-fg/10",
+              "press min-h-11 shrink-0 px-4 text-sm font-semibold",
+              pillar === p ? "bg-yellow text-iron" : "bg-soft text-iron hover:bg-iron/10",
             )}
           >
             {t(`pillars.${p}`)}

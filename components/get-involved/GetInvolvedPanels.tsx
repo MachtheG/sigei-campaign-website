@@ -6,7 +6,7 @@ import { PledgeForm } from "./PledgeForm";
 import { ShareKit } from "./ShareKit";
 import { VolunteerForm } from "./VolunteerForm";
 
-const card = "bg-surface border-line scroll-mt-32 rounded-md border p-6 sm:p-10";
+const card = "bg-soft border-rule scroll-mt-32 border-2 p-6 sm:p-10";
 
 /** Every "take part" link on the site lands on one of these anchors. */
 export function GetInvolvedPanels() {
@@ -29,21 +29,27 @@ export function GetInvolvedPanels() {
         <section id="host" className={card}>
           <h2 className="t-h3">{t("host.title")}</h2>
           <p className="text-muted mt-3">{t("host.lead")}</p>
-          <Link href="/contact" className={buttonVariants({ variant: "brand", className: "mt-6" })}>
+          <Link
+            href="/contact"
+            className={buttonVariants({ variant: "secondary", className: "mt-6" })}
+          >
             {t("host.cta")}
           </Link>
         </section>
         <section id="story" className={card}>
           <h2 className="t-h3">{t("tell.title")}</h2>
           <p className="text-muted mt-3">{t("tell.lead")}</p>
-          <Link href="/contact" className={buttonVariants({ variant: "brand", className: "mt-6" })}>
+          <Link
+            href="/contact"
+            className={buttonVariants({ variant: "secondary", className: "mt-6" })}
+          >
             {t("tell.cta")}
           </Link>
         </section>
       </div>
-      <section id="share" className="bg-forest text-paper scroll-mt-32 rounded-md p-6 sm:p-10">
+      <section id="share" className="on-yellow scroll-mt-32 p-6 sm:p-10">
         <h2 className="t-h2">{t("share.title")}</h2>
-        <p className="mt-3 mb-6 opacity-85">{t("share.lead")}</p>
+        <p className="mt-3 mb-6 font-medium">{t("share.lead")}</p>
         <ShareKit />
       </section>
       <section id="donate" className={card}>

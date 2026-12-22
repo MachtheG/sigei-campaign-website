@@ -21,7 +21,7 @@ export function PrivacyNotice() {
       <div className="mt-10 space-y-8">
         {SECTIONS.map((s) => (
           <section key={s} aria-labelledby={`pv-${s}`}>
-            <h2 id={`pv-${s}`} className="font-display text-2xl font-bold">
+            <h2 id={`pv-${s}`} className="font-display text-2xl font-semibold">
               {t(`sections.${s}.title`)}
             </h2>
             <p className="mt-2 text-lg">{t(`sections.${s}.body`)}</p>

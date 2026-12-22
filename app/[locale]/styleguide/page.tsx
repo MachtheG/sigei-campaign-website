@@ -3,7 +3,9 @@ import { setRequestLocale } from "next-intl/server";
 import { ConstituencyList } from "@/components/shared/ConstituencyList";
 import { CountdownBand } from "@/components/shared/CountdownBand";
 import { CTABand } from "@/components/shared/CTABand";
-import { Duotone } from "@/components/shared/Duotone";
+import { CornerTicks } from "@/components/brand/CornerTicks";
+import { SleeperDivider } from "@/components/brand/SleeperDivider";
+import { FramedLandscape } from "@/components/shared/FramedLandscape";
 import { EntryCard } from "@/components/shared/EntryCard";
 import { PriorityCard } from "@/components/shared/PriorityCard";
 import { SplitHeadline } from "@/components/shared/SplitHeadline";
@@ -16,18 +18,20 @@ import { commitments } from "@/data/second-term/commitments";
 export const metadata: Metadata = { title: "Styleguide", robots: { index: false, follow: false } };
 
 const swatches = [
-  ["bg-ink", "ink #0b1a14", "text-paper"],
-  ["bg-ink-deep", "ink-deep #07110d", "text-paper"],
-  ["bg-forest", "forest #123d2c", "text-paper"],
-  ["bg-paper", "paper #f3efe6", ""],
-  ["bg-ember", "ember #c47a3d (duotone ink)", "text-ink"],
-  ["bg-ember-text", "ember-text #8a4f22 (small text)", "text-paper"],
-  ["bg-uda", "UDA yellow #f5b800 (stand-in)", "text-ink"],
-  ["bg-surface", "surface #ffffff", ""],
+  ["bg-white", "white #ffffff · page", ""],
+  ["bg-soft", "soft #fff9e0 · cards", ""],
+  ["bg-yellow", "yellow #ffc20e · signal", "text-iron"],
+  ["bg-yellow-deep", "yellow-deep #e0a800 · pressed", "text-iron"],
+  ["bg-green", "green #0b7a3b · rails, links", "text-white"],
+  ["bg-green-deep", "green-deep #0b4f2e · headings", "text-white"],
+  ["bg-iron", "iron #22272a · text, iron band", "text-white"],
+  ["bg-brick", "brick #8c5a3c · kickers", "text-white"],
+  ["bg-muted", "muted #5b625e · secondary text", "text-white"],
+  ["bg-rule", "rule #ece6d6 · hairlines", ""],
 ];
 
 const H = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="t-eyebrow text-ember-text border-line mb-6 border-b pb-2 font-sans">{children}</h2>
+  <h2 className="t-eyebrow border-rule mb-6 border-b pb-2">{children}</h2>
 );
 
 /** Living reference for the design system (Phase 3). Not indexed. */
@@ -46,7 +50,7 @@ export default async function Styleguide({ params }: { params: Promise<{ locale:
             {swatches.map(([bg, name, fg]) => (
               <li
                 key={name}
-                className={`${bg} ${fg} border-line flex h-24 items-end rounded-md border p-3 text-sm font-semibold`}
+                className={`${bg} ${fg} border-rule flex h-24 items-end border p-3 text-sm font-semibold`}
               >
                 {name}
               </li>
@@ -55,14 +59,15 @@ export default async function Styleguide({ params }: { params: Promise<{ locale:
         </section>
 
         <section>
-          <H>Type: Fraunces (display) + Public Sans (body)</H>
+          <H>Type: Bodoni Moda (display) + DM Sans (text)</H>
           <p className="t-display">Display 92</p>
           <p className="t-h1 mt-3">Heading 1</p>
           <p className="t-h2 mt-3">Heading 2</p>
           <p className="t-h3 mt-3">Heading 3</p>
-          <p className="t-eyebrow text-ember-text mt-4">Eyebrow · Bomet County · 2022 · 2027</p>
+          <span className="kicker-bar mt-6" aria-hidden />
+          <p className="t-eyebrow mt-4">Kicker · Bomet County · 2022 · 2027</p>
           <p className="t-lead mt-3 max-w-[52ch]">
-            Lead paragraph, Public Sans, for the first lines under a headline.
+            Lead paragraph, DM Sans, for the first lines under a headline.
           </p>
           <p className="mt-3 max-w-[65ch]">
             Body text at 17px with a 1.6 line height and a 65-character measure.
@@ -75,27 +80,36 @@ export default async function Styleguide({ params }: { params: Promise<{ locale:
         <section>
           <H>Buttons (44px minimum)</H>
           <div className="flex flex-wrap gap-3">
-            <Button>Donate (UDA accent)</Button>
-            <Button variant="brand">See the record</Button>
+            <Button>Donate (primary)</Button>
+            <Button variant="secondary">See the record</Button>
             <Button variant="outline">Outline</Button>
             <Button variant="ghost">Ghost</Button>
           </div>
-          <div className="bg-ink mt-4 flex flex-wrap gap-3 rounded-md p-6">
-            <Button variant="paper">On dark</Button>
-            <Button variant="outlineLight">Outline on dark</Button>
+          <div className="on-yellow mt-4 flex flex-wrap gap-3 p-6">
+            <Button variant="onYellow">On yellow</Button>
+          </div>
+          <div className="band-iron mt-4 flex flex-wrap gap-3 p-6">
+            <Button variant="onIron">On iron</Button>
+            <Button variant="outlineLight">Outline on iron</Button>
           </div>
         </section>
 
         <section>
-          <H>Duotone (landscapes only; portraits stay full colour)</H>
-          <Duotone
+          <H>Landscape, framed (full colour, never tinted; no text on photos)</H>
+          <FramedLandscape
             id="field-inspection"
-            sizes="(min-width: 1024px) 80rem, 100vw"
-            className="h-72 rounded-md"
-            scrim="bottom"
-          >
-            <p className="t-h3 text-paper absolute bottom-0 p-6">Bomet tea country</p>
-          </Duotone>
+            sizes="(min-width: 768px) 40rem, 92vw"
+            className="max-w-2xl"
+          />
+        </section>
+
+        <section>
+          <H>Marks: sleepers, corner ticks, caption bar</H>
+          <SleeperDivider />
+          <div className="bg-soft relative mt-8 max-w-sm p-8">
+            <CornerTicks />
+            <p className="caption-bar">A card with corner ticks and a caption bar.</p>
+          </div>
         </section>
 
         <section>
@@ -149,7 +163,7 @@ export default async function Styleguide({ params }: { params: Promise<{ locale:
         </section>
       </div>
 
-      <section className="bg-ink text-paper py-12">
+      <section className="py-12">
         <div className="shell">
           <H>Timeline</H>
           <Timeline

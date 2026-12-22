@@ -21,7 +21,7 @@ export function RecordStatsGrid() {
           <div
             key={p}
             data-only-pillar={p}
-            className="border-line rounded-md border-2 border-dashed p-6 sm:col-span-2 lg:col-span-3"
+            className="border-rule border-2 border-dashed p-6 sm:col-span-2 lg:col-span-3"
           >
             <p className="font-semibold">{t("stats.empty")}</p>
             <p className="text-muted mt-1 font-semibold">{t("stats.emptyPlaceholder")}</p>

@@ -15,25 +15,22 @@ export function RecordTimeline() {
   const events = [...timeline].sort((a, b) => a.date.localeCompare(b.date));
   const empty = PILLARS.filter((p) => !events.some((e) => e.pillar === p));
   return (
-    <section aria-labelledby="rec-timeline" className="cv bg-surface">
+    <section aria-labelledby="rec-timeline" className="cv bg-soft">
       <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
         <SectionHeading id="rec-timeline" title={t("timeline.title")} lead={t("timeline.lead")} />
         <ol className="relative mt-12 space-y-8 pl-8 sm:pl-12">
+          {/* The line: two green rails that draw in once (still under reduced motion and Lite). */}
           <span
             aria-hidden
-            className="bg-line absolute top-0 bottom-0 left-[0.9rem] w-0.5 sm:left-[1.4rem]"
-          />
-          <span
-            aria-hidden
-            className="tl-spine bg-accent absolute top-0 bottom-0 left-[0.9rem] w-0.5 sm:left-[1.4rem]"
+            className="track-draw track-down border-green absolute top-0 bottom-0 left-2 w-[10px] border-x-[3px] sm:left-4"
           />
           {events.map((e) => (
             <li key={e.slug} data-pillars={e.pillar} className="relative">
               <span
                 aria-hidden
-                className="border-surface bg-brand dark:bg-accent absolute top-3 -left-[2.1rem] size-4 rounded-full border-4 sm:-left-[2.7rem]"
+                className="border-green absolute top-3 -left-[29px] size-5 rounded-full border-[3px] bg-white sm:-left-[37px]"
               />
-              <Reveal className="bg-bg grid overflow-hidden rounded-md sm:grid-cols-[13rem_1fr]">
+              <Reveal className="grid overflow-hidden bg-white sm:grid-cols-[13rem_1fr]">
                 <SenatorImage
                   id={e.photoId}
                   sizes="(min-width: 640px) 208px, 100vw"
@@ -43,12 +40,12 @@ export function RecordTimeline() {
                 />
                 <div className="p-5 sm:p-6">
                   <div className="flex flex-wrap items-center gap-2">
-                    <time dateTime={e.date} className="font-display text-lg font-bold">
+                    <time dateTime={e.date} className="font-display text-lg font-semibold">
                       {formatDate(e.date, locale, e.datePrecision)}
                     </time>
                     <PillarChip pillar={e.pillar} />
                   </div>
-                  <h3 className="mt-2 font-sans text-xl leading-tight font-bold tracking-normal">
+                  <h3 className="mt-2 font-sans text-xl leading-tight font-semibold tracking-normal">
                     <Link
                       href={`/record/${e.slug}`}
                       className="inline-flex min-h-11 items-center hover:underline focus-visible:underline"
@@ -66,7 +63,7 @@ export function RecordTimeline() {
             <li
               key={p}
               data-only-pillar={p}
-              className="border-line rounded-md border-2 border-dashed p-5 font-semibold"
+              className="border-rule border-2 border-dashed p-5 font-semibold"
             >
               {t("timeline.empty")}
             </li>

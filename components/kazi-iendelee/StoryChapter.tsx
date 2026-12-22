@@ -17,7 +17,7 @@ export function StoryChapter({ chapter, index }: { chapter: ChapterDef; index: n
   return (
     <section
       aria-labelledby={`ch-${chapter.id}`}
-      className={cn("min-h-[100dvh] md:min-h-[88dvh]", index % 2 === 0 ? "bg-bg" : "bg-surface")}
+      className={cn("min-h-[100dvh] md:min-h-[88dvh]", index % 2 === 0 ? "bg-white" : "bg-soft")}
     >
       <div
         className={cn(
@@ -31,19 +31,19 @@ export function StoryChapter({ chapter, index }: { chapter: ChapterDef; index: n
             sizes="(min-width: 768px) 50vw, 100vw"
             ratio="4 / 5"
             priority={index === 0}
-            className="max-h-[70dvh] w-full rounded-md md:max-h-[78dvh]"
+            className="max-h-[70dvh] w-full md:max-h-[78dvh]"
           />
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="text-link font-semibold">
+          <p className="text-green font-semibold">
             {String(index + 1)} / 5 · {t("subtitle")}
           </p>
           <h2 id={`ch-${chapter.id}`} className="t-h1 mt-2">
             {t("title")}
           </h2>
           <p className="mt-5 max-w-[48ch] text-lg sm:text-xl">{t("body")}</p>
-          <div className="border-accent mt-8 border-l-4 pl-5">
-            <p className="font-display text-brand text-6xl leading-none font-extrabold sm:text-7xl">
+          <div className="border-yellow mt-8 border-l-4 pl-5">
+            <p className="font-display text-green-deep text-6xl leading-none font-semibold sm:text-7xl">
               {chapter.value !== null ? (
                 <StatCounter value={chapter.value} suffix={chapter.suffix} />
               ) : (
@@ -60,7 +60,10 @@ export function StoryChapter({ chapter, index }: { chapter: ChapterDef; index: n
           </div>
           {last && (
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href="#commitments" className={buttonVariants({ size: "lg", variant: "brand" })}>
+              <a
+                href="#commitments"
+                className={buttonVariants({ size: "lg", variant: "secondary" })}
+              >
                 {t("ctaCommitments")}
               </a>
               <Link href="/get-involved" className={buttonVariants({ size: "lg" })}>

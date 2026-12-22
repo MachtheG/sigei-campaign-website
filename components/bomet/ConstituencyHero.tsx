@@ -19,10 +19,11 @@ export function ConstituencyHero({ id }: { id: string }) {
   const name = pick(c.name, locale);
   const src = sources["iebc-voters-2022"];
   return (
-    <section aria-labelledby="page-title" className="bg-paper border-line border-b">
+    <section aria-labelledby="page-title" className="border-yellow border-b-[6px] bg-white">
       <div className="shell flex flex-col gap-4 py-14 md:py-20">
-        <p className="t-eyebrow text-ember-text">{t("eyebrow", { n: index + 1 })}</p>
-        <h1 id="page-title" className="t-display">
+        <span className="kicker-bar" aria-hidden />
+        <p className="t-eyebrow">{t("eyebrow", { n: index + 1 })}</p>
+        <h1 id="page-title" className="t-display text-green-deep">
           {t("title", { name })}
         </h1>
         <p className="t-lead text-muted max-w-[52ch]">
@@ -33,14 +34,14 @@ export function ConstituencyHero({ id }: { id: string }) {
             total: formatNumber(total, locale),
           })}
         </p>
-        <p className="t-figure text-forest text-6xl sm:text-7xl">
-          {formatNumber(c.voters2022, locale)}
+        <p className="t-figure text-green-deep text-6xl sm:text-7xl">
+          <span className="figure-bar">{formatNumber(c.voters2022, locale)}</span>
         </p>
         <a
           href={src.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-link inline-flex min-h-11 items-center text-sm font-semibold underline-offset-4 hover:underline"
+          className="text-green inline-flex min-h-11 items-center text-sm font-semibold underline-offset-4 hover:underline"
         >
           {t("source")} ↗
         </a>

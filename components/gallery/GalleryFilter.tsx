@@ -21,8 +21,8 @@ export function GalleryFilter({ value, onChange }: Props) {
           aria-pressed={value === o}
           onClick={() => onChange(o)}
           className={cn(
-            "press min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold",
-            value === o ? "bg-accent text-on-accent" : "bg-surface hover:bg-fg/10",
+            "press min-h-11 shrink-0 px-4 text-sm font-semibold",
+            value === o ? "bg-yellow text-iron" : "bg-soft hover:bg-iron/10",
           )}
         >
           {t(o)}

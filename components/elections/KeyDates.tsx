@@ -17,11 +17,11 @@ export function KeyDates() {
         {KEY_DATES.map((d) => (
           <li
             key={d.id}
-            className="bg-surface flex flex-col gap-1 rounded-md p-5 sm:flex-row sm:items-center sm:gap-6"
+            className="bg-soft flex flex-col gap-1 p-5 sm:flex-row sm:items-center sm:gap-6"
           >
             <time
               dateTime={d.iso}
-              className="font-display text-brand text-2xl font-extrabold sm:w-72"
+              className="font-display text-green-deep text-2xl font-semibold sm:w-72"
             >
               {formatDate(d.iso, locale)}
             </time>

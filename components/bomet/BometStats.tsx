@@ -9,7 +9,7 @@ const IDS = ["registered-voters", "wards", "votes-2022"];
 export function BometStats() {
   const t = useTranslations("bomet.stats");
   return (
-    <section aria-labelledby="bomet-stats" className="bg-surface">
+    <section aria-labelledby="bomet-stats" className="bg-soft">
       <div className="shell py-[var(--section)]">
         <SplitHeadline id="bomet-stats" lines={[t("line1"), t("line2")]} />
         <div className="mt-10 grid gap-4 md:grid-cols-3">

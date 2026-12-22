@@ -1,5 +1,51 @@
 # Colour lock
 
+## Current: the Reli palette (branch `rebrand/reli`, December 2026)
+
+The site uses only these ten colours. `app/globals.css` clears Tailwind's default palette (`--color-*: initial`), and `npm run check:colors` fails on any other hex or colour class in `app/`, `components/` or `lib/`.
+
+| Class | Hex | Role |
+| --- | --- | --- |
+| `white` | `#FFFFFF` | Page ground |
+| `soft` | `#FFF9E0` | Cards, placeholders |
+| `yellow` | `#FFC20E` | Hero block, primary buttons, promise, stats and countdown bands, next station, focus halo, selection |
+| `yellow-deep` | `#E0A800` | Pressed yellow |
+| `green` | `#0B7A3B` | Rails, completed stations, links |
+| `green-deep` | `#0B4F2E` | Headings, figures |
+| `iron` | `#22272A` | Body text; the iron CTA band and the footer |
+| `brick` | `#8C5A3C` | Kickers, form errors |
+| `muted` | `#5B625E` | Secondary text |
+| `rule` | `#ECE6D6` | Hairlines |
+
+Rules: flat colour only (no gradients, glow or shadows). Never yellow text on white. On yellow, text is iron or green-deep; a stylesheet guard darkens green, muted and brick text inside `.on-yellow`. One iron band per page; when a page ends on it, white space separates it from the footer. Photos are never tinted.
+
+Contrast (WCAG 2.2, normal text needs 4.5:1):
+
+| Pair | Ratio | |
+| --- | --- | --- |
+| iron on white | 15.1:1 | pass |
+| iron on soft | 14.3:1 | pass |
+| iron on yellow | 9.3:1 | pass |
+| green-deep on white | 9.7:1 | pass |
+| green-deep on yellow | 6.0:1 | pass |
+| green on white | 5.4:1 | pass |
+| green on soft | 5.1:1 | pass |
+| brick on white | 5.8:1 | pass |
+| brick on soft | 5.5:1 | pass |
+| muted on white | 6.3:1 | pass |
+| muted on soft | 5.9:1 | pass |
+| white on iron | 15.1:1 | pass |
+| yellow on iron | 9.3:1 | pass |
+| green on yellow | 3.4:1 | **fail: not used for text** |
+| muted on yellow | 3.9:1 | **fail: not used for text** |
+| brick on yellow | 3.6:1 | **fail: not used for text** |
+| yellow on white | 1.6:1 | **fail: not used for text** |
+
+Chart series (`lib/pillars.ts`) use palette colours only, ordered so stacked neighbours differ in lightness, with white separators and a labelled legend.
+
+The sections below are the history before the Reli look.
+
+
 The current tokens, recorded before the redesign changes anything. The refined palette is proposed at Checkpoint 2 and recorded here once approved.
 
 ## 1. Live today (`app/globals.css`, commit 4cf358b)

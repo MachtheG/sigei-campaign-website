@@ -10,7 +10,9 @@
     "role": "Seneta wa Kaunti ya Bomet",
     "slogan": "Mtoto wa Bomet. Kazi Iendelee.",
     "coatOfArms": "Nembo ya Kaunti ya Bomet",
-    "roleShort": "Seneta wa Bomet"
+    "roleShort": "Seneta wa Bomet",
+    "lockupName": "Hillary Sigei",
+    "lockupSub": "Seneta · Kaunti ya Bomet"
   },
   "nav": {
     "home": "Nyumbani",

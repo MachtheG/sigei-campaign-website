@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Duotone } from "@/components/shared/Duotone";
+import { FramedLandscape } from "@/components/shared/FramedLandscape";
 import { SplitHeadline } from "@/components/shared/SplitHeadline";
 import { Timeline, type TimelineStep } from "@/components/shared/Timeline";
 import { Link } from "@/lib/i18n/navigation";
@@ -15,6 +15,7 @@ const STEPS = [
   { id: "s7", period: "10.08.2027", future: true },
 ] as const;
 
+/** The road so far as a railway line, with the Kaplong hills framed beside the headline. */
 export function CareerTimeline() {
   const t = useTranslations("home.career");
   const steps: TimelineStep[] = STEPS.map((s) => ({
@@ -26,19 +27,29 @@ export function CareerTimeline() {
     future: "future" in s,
   }));
   return (
-    <section aria-labelledby="home-career" className="text-paper relative isolate">
-      <Duotone id="kaplong-hills" sizes="100vw" scrim="flat" className="absolute inset-0 -z-10" />
+    <section aria-labelledby="home-career" className="bg-white">
       <div className="shell py-[var(--section)]">
-        <SplitHeadline id="home-career" lines={[t("line1"), t("line2"), t("line3")]} />
-        <Timeline steps={steps} className="mt-12" />
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="grid gap-10 md:grid-cols-12 md:items-end">
+          <SplitHeadline
+            id="home-career"
+            lines={[t("line1"), t("line2"), t("line3")]}
+            className="md:col-span-7"
+          />
+          <FramedLandscape
+            id="kaplong-hills"
+            sizes="(min-width: 768px) 40vw, 92vw"
+            ratio="aspect-[16/9]"
+            className="md:col-span-5"
+          />
+        </div>
+        <Timeline steps={steps} className="mt-14" />
+        <div className="mt-10">
           <Link
             href="/story"
-            className="inline-flex min-h-11 items-center font-bold underline underline-offset-4"
+            className="decoration-yellow inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-4"
           >
             {t("cta")} →
           </Link>
-          <p className="text-xs opacity-75">{t("credit")}</p>
         </div>
       </div>
     </section>

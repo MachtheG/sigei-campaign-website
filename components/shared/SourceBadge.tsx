@@ -22,18 +22,18 @@ export function SourceBadge({
     <details className={cn("group relative text-sm", className)}>
       <summary
         className={cn(
-          "press inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-full px-3 font-medium marker:hidden [&::-webkit-details-marker]:hidden",
-          tone === "light" ? "text-on-brand/90 hover:bg-white/10" : "text-link hover:bg-fg/5",
+          "press inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 px-3 font-medium marker:hidden [&::-webkit-details-marker]:hidden",
+          tone === "light" ? "text-white/90 hover:bg-white/10" : "text-green hover:bg-iron/5",
         )}
       >
         <span
           aria-hidden
-          className={cn("size-2 rounded-full", anyUnverified ? "bg-accent" : "bg-emerald-500")}
+          className={cn("size-2", anyUnverified ? "bg-yellow" : "bg-emerald-500")}
         />
         {t("label")}
         <span className="text-xs opacity-85">({list.length})</span>
       </summary>
-      <ul className="border-line bg-bg text-fg mt-1 w-full space-y-3 rounded-xl border p-4 shadow-lg sm:absolute sm:z-20 sm:w-[22rem]">
+      <ul className="border-rule text-iron mt-1 w-full space-y-3 border bg-white p-4 sm:absolute sm:z-20 sm:w-[22rem]">
         {list.map((s) => (
           <li key={s.id}>
             <p className="leading-snug font-medium">{s.title}</p>
@@ -54,16 +54,14 @@ export function SourceBadge({
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-link inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                className="text-green inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
               >
                 {t("open")} ↗
               </a>
             ) : (
               <p className="font-semibold">{t("toConfirmLink")}</p>
             )}
-            {!s.verified && (
-              <p className="text-muted text-xs font-semibold">⚠ {t("notVerified")}</p>
-            )}
+            {!s.verified && <p className="text-muted text-xs font-semibold">{t("notVerified")}</p>}
           </li>
         ))}
       </ul>

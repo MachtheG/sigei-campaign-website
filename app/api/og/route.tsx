@@ -7,14 +7,14 @@ import { formatNumber } from "@/lib/format";
 
 export const runtime = "nodejs";
 
-const INK = "#0b1a14";
-const FOREST = "#123d2c";
-const PAPER = "#f3efe6";
-const EMBER = "#e3a26a";
-const UDA = "#f5b800";
+// Reli palette (docs/COLOR-LOCK.md): a flat yellow card, iron type, green-deep figures.
+const YELLOW = "#ffc20e";
+const IRON = "#22272a";
+const GREEN_DEEP = "#0b4f2e";
+const WHITE = "#ffffff";
 
 /**
- * 1200×630 share cards.
+ * 1200×630 share cards (Reli: flat yellow, iron type, a row of iron sleepers; no gradient).
  * - /api/og?page=<title>&locale=en|sw : one per page (set by `og()` in lib/seo).
  * - /api/og?stat=<id>&locale=en|sw    : one per figure, with its source.
  */
@@ -28,8 +28,12 @@ export function GET(req: NextRequest) {
 
   const top = (
     <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30 }}>
-      <span style={{ color: EMBER, fontWeight: 700 }}>{name}</span>
-      <span style={{ color: UDA, fontWeight: 700 }}>10.08.2027</span>
+      <span style={{ color: IRON, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase" }}>
+        {name}
+      </span>
+      <span style={{ color: WHITE, background: IRON, padding: "4px 14px", fontWeight: 700 }}>
+        10.08.2027
+      </span>
     </div>
   );
 
@@ -41,7 +45,9 @@ export function GET(req: NextRequest) {
       formatNumber(statValue(stat), sw ? "sw" : "en", stat.decimals ?? 0) + (stat.suffix ?? "");
     middle = (
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ display: "flex", fontSize: 168, lineHeight: 1 }}>{big}</div>
+        <div style={{ display: "flex", fontSize: 168, lineHeight: 1, color: GREEN_DEEP }}>
+          {big}
+        </div>
         <div
           style={{ display: "flex", fontSize: 44, marginTop: 20, lineHeight: 1.2, maxWidth: 1000 }}
         >
@@ -52,7 +58,9 @@ export function GET(req: NextRequest) {
     foot = src ? `${sw ? "Chanzo" : "Source"}: ${src.outlet}` : "";
   } else {
     middle = (
-      <div style={{ display: "flex", fontSize: 104, lineHeight: 1, maxWidth: 1050 }}>
+      <div
+        style={{ display: "flex", fontSize: 104, lineHeight: 1, maxWidth: 1050, color: GREEN_DEEP }}
+      >
         {(page ?? "").slice(0, 80)}
       </div>
     );
@@ -67,18 +75,30 @@ export function GET(req: NextRequest) {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: `linear-gradient(160deg, ${FOREST} 0%, ${INK} 70%)`,
-        color: PAPER,
+        background: YELLOW,
+        color: IRON,
         padding: 64,
       }}
     >
       {top}
       {middle}
-      <div
-        style={{ display: "flex", justifyContent: "space-between", fontSize: 26, opacity: 0.85 }}
-      >
-        <span>{foot}</span>
-        <span>{promise}</span>
+      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div style={{ display: "flex", gap: 16 }}>
+          {Array.from({ length: 22 }, (_, i) => (
+            <div key={i} style={{ width: 34, height: 8, background: IRON }} />
+          ))}
+        </div>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            fontSize: 26,
+            fontWeight: 600,
+          }}
+        >
+          <span>{foot}</span>
+          <span>{promise}</span>
+        </div>
       </div>
     </div>,
     { width: 1200, height: 630, headers: { "Cache-Control": "public, max-age=86400" } },

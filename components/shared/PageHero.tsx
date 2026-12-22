@@ -1,48 +1,62 @@
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { Duotone } from "./Duotone";
+import { FramedLandscape } from "./FramedLandscape";
 
 type Props = {
   /** Message namespace holding hero.title / hero.lead (and optional hero.eyebrow). */
   ns: string;
-  /** Optional landscape for a duotone backdrop (each photo once per page). */
+  /** Optional landscape, framed on a yellow block beside the title (each photo once per page). */
   image?: string;
   eyebrow?: string;
   children?: React.ReactNode;
 };
 
-/** Inner-page opening: eyebrow, editorial title, lead. Dark over a duotone when given a landscape, paper otherwise. */
+/**
+ * Inner-page opening on white: kicker bar, eyebrow, title, lead. With a landscape,
+ * a flat yellow block holds the framed photo (right on md, below on phones);
+ * without one, a yellow rule closes the hero.
+ */
 export function PageHero({ ns, image, eyebrow, children }: Props) {
   const t = useTranslations(ns);
-  const dark = Boolean(image);
   return (
     <section
       aria-labelledby="page-title"
       className={cn(
-        "relative isolate",
-        dark ? "bg-ink text-paper" : "bg-paper border-line border-b",
+        "relative isolate overflow-hidden bg-white",
+        !image && "border-yellow border-b-[6px]",
       )}
     >
       {image && (
-        <Duotone
-          id={image}
-          sizes="100vw"
-          priority
-          scrim="left"
-          className="absolute inset-0 -z-10"
+        <span
+          aria-hidden
+          className="bg-yellow absolute inset-x-0 bottom-0 -z-10 h-56 md:inset-y-0 md:right-0 md:left-auto md:h-auto md:w-[36%]"
         />
       )}
-      <div className={cn("shell flex flex-col gap-4", dark ? "py-20 md:py-28" : "py-14 md:py-20")}>
-        {eyebrow && (
-          <p className={cn("t-eyebrow", dark ? "text-ember-bright" : "text-ember-text")}>
-            {eyebrow}
-          </p>
+      <div
+        className={cn(
+          "shell grid gap-10 py-14 md:py-20",
+          image && "md:grid-cols-12 md:items-center",
         )}
-        <h1 id="page-title" className="t-h1 max-w-[18ch]">
-          {t("hero.title")}
-        </h1>
-        <p className={cn("t-lead max-w-[52ch]", !dark && "text-muted")}>{t("hero.lead")}</p>
-        {children}
+      >
+        <div className={cn("flex flex-col gap-4", image && "md:col-span-7")}>
+          <span className="kicker-bar" aria-hidden />
+          {eyebrow && <p className="t-eyebrow">{eyebrow}</p>}
+          <h1 id="page-title" className="t-h1 text-green-deep max-w-[18ch]">
+            {t("hero.title")}
+          </h1>
+          <p className="t-lead text-muted max-w-[52ch]">{t("hero.lead")}</p>
+          {children}
+        </div>
+        {image && (
+          <FramedLandscape
+            id={image}
+            sizes="(min-width: 768px) 36vw, 92vw"
+            priority
+            ratio="aspect-[4/3]"
+            tone="onYellow"
+            className="md:col-span-5"
+          />
+        )}
       </div>
     </section>
   );

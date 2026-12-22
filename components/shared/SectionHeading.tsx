@@ -21,12 +21,16 @@ export function SectionHeading({
     <div className={cn("max-w-3xl", className)}>
       <Tag
         id={id}
-        className={cn(Tag === "h1" ? "t-h1" : "t-h2", tone === "light" && "text-on-brand")}
+        className={cn(
+          "reli-heading",
+          Tag === "h1" ? "t-h1" : "t-h2",
+          tone === "light" && "text-white",
+        )}
       >
         {title}
       </Tag>
       {lead && (
-        <p className={cn("t-lead mt-4 max-w-[60ch]", tone === "light" && "!text-on-brand/80")}>
+        <p className={cn("t-lead mt-4 max-w-[60ch]", tone === "light" && "!text-white/80")}>
           {lead}
         </p>
       )}

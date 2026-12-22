@@ -32,9 +32,12 @@ export function NavLinks({
               className={cn(
                 "press inline-flex min-h-11 items-center font-semibold whitespace-nowrap",
                 large
-                  ? "font-display border-paper/12 w-full border-b py-2 text-3xl font-normal"
-                  : "px-2 text-[0.9375rem] underline-offset-[6px] hover:underline",
-                active ? "text-uda" : "text-paper",
+                  ? "font-display border-rule text-green-deep w-full border-b py-2 text-3xl font-semibold"
+                  : "text-iron hover:after:bg-rule relative px-2 text-[0.9375rem] after:absolute after:inset-x-2 after:bottom-1.5 after:h-[3px]",
+                large &&
+                  active &&
+                  "decoration-yellow underline decoration-[6px] underline-offset-[10px]",
+                !large && active && "after:!bg-yellow",
               )}
             >
               {t(key)}

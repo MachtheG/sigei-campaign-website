@@ -1,4 +1,6 @@
 import { useTranslations } from "next-intl";
+import { Lockup } from "@/components/brand/Lockup";
+import { SleeperDivider } from "@/components/brand/SleeperDivider";
 import { Link } from "@/lib/i18n/navigation";
 import { SOCIALS } from "@/lib/nav";
 import { LiteToggle } from "./LiteToggle";
@@ -24,26 +26,27 @@ const TAKE_PART = [
 ] as const;
 
 const linkCls =
-  "press inline-flex min-h-11 items-center opacity-85 hover:opacity-100 hover:text-uda";
+  "press inline-flex min-h-11 items-center text-white/90 underline-offset-4 hover:text-yellow hover:underline";
 
 /** Explore + Take part columns, photo credits and the draft-content note (Reference A pattern). */
 export function Footer() {
   const t = useTranslations("common");
   return (
-    <footer className="bg-ink-deep text-paper">
+    <footer className="band-iron">
+      <SleeperDivider />
       <div className="shell grid gap-10 py-14 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
-          <p className="font-display text-3xl">{t("site.short")}</p>
-          <p className="mt-2 max-w-[42ch] opacity-80">
+          <Lockup tone="dark" size="lg" />
+          <p className="mt-4 max-w-[42ch] text-white/85">
             {t("site.name")} · {t("site.role")}
           </p>
-          <p className="mt-4 max-w-[42ch] text-sm opacity-80">{t("footer.draftNote")}</p>
+          <p className="mt-4 max-w-[42ch] text-sm text-white/85">{t("footer.draftNote")}</p>
           <div className="mt-5">
             <LiteToggle tone="light" />
           </div>
         </div>
         <nav aria-label={t("footer.explore")}>
-          <h2 className="font-sans text-base font-bold tracking-normal">{t("footer.explore")}</h2>
+          <h2 className="t-eyebrow">{t("footer.explore")}</h2>
           <ul className="mt-2 grid grid-cols-2 gap-x-4 md:grid-cols-1">
             {EXPLORE.map(([key, href]) => (
               <li key={key}>
@@ -55,7 +58,7 @@ export function Footer() {
           </ul>
         </nav>
         <div>
-          <h2 className="font-sans text-base font-bold tracking-normal">{t("footer.takePart")}</h2>
+          <h2 className="t-eyebrow">{t("footer.takePart")}</h2>
           <ul className="mt-2">
             {TAKE_PART.map(([key, href]) => (
               <li key={key}>
@@ -82,13 +85,13 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-paper/15 border-t">
-        <div className="shell flex flex-col gap-2 py-6 text-sm opacity-90 md:flex-row md:flex-wrap md:items-center md:justify-between">
+      <div className="border-t border-white/15">
+        <div className="shell flex flex-col gap-2 py-6 text-sm text-white/90 md:flex-row md:flex-wrap md:items-center md:justify-between">
           <p>
             {t("footer.credits")}{" "}
             <Link
               href="/gallery#credits"
-              className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+              className="decoration-yellow inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-4"
             >
               {t("footer.creditsLink")}
             </Link>

@@ -29,8 +29,8 @@ export function LanguageToggle({ tone = "default" }: { tone?: "default" | "light
       role="group"
       aria-label={t("language")}
       className={cn(
-        "inline-flex rounded-full p-0.5",
-        tone === "light" ? "bg-white/10" : "bg-fg/8",
+        "inline-flex border-2 p-0.5",
+        tone === "light" ? "border-white/60" : "border-iron",
         pending && "opacity-70",
       )}
     >
@@ -43,12 +43,12 @@ export function LanguageToggle({ tone = "default" }: { tone?: "default" | "light
           aria-label={`${label}: ${code === "sw" ? t("switchToSw") : t("switchToEn")}`}
           onClick={() => switchTo(code)}
           className={cn(
-            "press min-h-11 min-w-11 rounded-full px-3 text-sm font-bold",
+            "press min-h-11 min-w-11 px-3 text-sm font-semibold",
             locale === code
-              ? "bg-accent text-on-accent"
+              ? "bg-yellow text-iron"
               : tone === "light"
-                ? "text-on-brand"
-                : "text-fg",
+                ? "text-white"
+                : "text-iron hover:bg-soft",
           )}
         >
           {label}

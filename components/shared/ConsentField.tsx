@@ -19,11 +19,11 @@ export function ConsentField({
           type="checkbox"
           {...register}
           aria-invalid={!!error}
-          className="mt-1 size-6 shrink-0 accent-[var(--deep)]"
+          className="mt-1 size-6 shrink-0 accent-[var(--iron)]"
         />
         <span className="text-[0.95rem]">
           {t("label")}{" "}
-          <Link href="/privacy" className="text-link font-semibold underline underline-offset-4">
+          <Link href="/privacy" className="text-green font-semibold underline underline-offset-4">
             {t("link")}
           </Link>
         </span>

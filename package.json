@@ -14,6 +14,7 @@
     "images": "node scripts/optimize-images.mjs",
     "check:sources": "tsx scripts/check-sources.ts",
     "check:i18n": "tsx scripts/check-translations.ts",
+    "check:colors": "tsx scripts/check-colors.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {

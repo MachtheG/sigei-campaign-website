@@ -48,9 +48,9 @@ export function Countdown({ variant, className }: Props) {
     return (
       <span className={cn("tabular-nums", className)}>
         <Roll value={String(days)} />
-        <span className="opacity-70">{t("daysShort")}</span> <Roll value={pad(hours)} />
-        <span className="opacity-70">{t("hoursShort")}</span> <Roll value={pad(minutes)} />
-        <span className="opacity-70">{t("minutesShort")}</span>
+        <span>{t("daysShort")}</span> <Roll value={pad(hours)} />
+        <span>{t("hoursShort")}</span> <Roll value={pad(minutes)} />
+        <span>{t("minutesShort")}</span>
       </span>
     );
   }
@@ -71,13 +71,13 @@ export function Countdown({ variant, className }: Props) {
         <div
           key={c.l}
           className={cn(
-            "rounded-md px-1 text-center",
-            variant === "band" ? "bg-forest py-4" : "bg-white/60 py-4 sm:py-8",
+            "border-2 px-1 text-center",
+            variant === "band" ? "border-iron bg-white py-4" : "border-iron bg-yellow py-4 sm:py-8",
           )}
         >
           <div
             className={cn(
-              "font-display leading-none",
+              "font-display text-green-deep leading-none font-semibold",
               variant === "band"
                 ? "text-[clamp(2rem,7vw,3.25rem)]"
                 : "text-[clamp(2rem,9vw,5.5rem)]",
@@ -85,7 +85,9 @@ export function Countdown({ variant, className }: Props) {
           >
             <Roll value={c.v} />
           </div>
-          <div className="mt-2 text-xs font-medium tracking-wide opacity-80 sm:text-sm">{c.l}</div>
+          <div className="text-iron mt-2 text-xs font-semibold tracking-[0.16em] uppercase sm:text-sm">
+            {c.l}
+          </div>
         </div>
       ))}
     </div>

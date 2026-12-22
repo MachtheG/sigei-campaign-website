@@ -1,27 +1,34 @@
 import { useTranslations } from "next-intl";
-import { Duotone } from "@/components/shared/Duotone";
+import { FramedLandscape } from "@/components/shared/FramedLandscape";
 
-/** Closing image of Bomet with a short identity block and the trust line. */
+/**
+ * Closing: Bomet's farmland framed beside a short identity block and the trust
+ * line. A white section, so the iron CTA band above and the iron footer below stay apart.
+ */
 export function HomeClosing() {
   const t = useTranslations("home.closing");
   const c = useTranslations("common");
   return (
-    <section aria-label={t("alt")} className="text-paper relative isolate">
-      <Duotone
-        id="rainbow-farmland"
-        sizes="100vw"
-        scrim="bottom"
-        className="absolute inset-0 -z-10"
-      />
-      <div className="shell flex min-h-[26rem] flex-col justify-end gap-6 py-12 md:min-h-[35rem] md:flex-row md:items-end md:justify-between">
-        <div>
-          <p lang="sw" className="font-display text-[clamp(2rem,1.4rem+2.6vw,3rem)] leading-[1.05]">
+    <section aria-label={t("alt")} className="bg-white">
+      <div className="shell grid gap-10 py-[var(--section)] md:grid-cols-12 md:items-center">
+        <FramedLandscape
+          id="rainbow-farmland"
+          sizes="(min-width: 768px) 50vw, 92vw"
+          ratio="aspect-[3/2]"
+          className="md:col-span-6"
+        />
+        <div className="md:col-span-6">
+          <span className="kicker-bar" aria-hidden />
+          <p
+            lang="sw"
+            className="font-display text-green-deep mt-5 text-[clamp(2rem,1.4rem+2.6vw,3rem)] leading-[1.05] font-semibold"
+          >
             <span className="block">{t("line1")}</span>
-            <span className="block">{t("line2")}</span>
+            <span className="t-second block">{t("line2")}</span>
           </p>
-          <p className="mt-3 opacity-85">{t("who")}</p>
+          <p className="text-muted mt-3">{t("who")}</p>
+          <p className="caption-bar mt-6 text-lg font-semibold">{c("trust")}</p>
         </div>
-        <p className="text-lg font-bold md:max-w-[26ch] md:text-right">{c("trust")}</p>
       </div>
     </section>
   );

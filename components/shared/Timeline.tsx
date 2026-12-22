@@ -7,57 +7,69 @@ export type TimelineStep = {
   period: string;
   body?: string;
   sourceIds?: readonly string[];
-  /** The step still to come (dashed, hollow marker). */
+  /** The station still to come: a yellow dot with an iron edge. */
   future?: boolean;
 };
 
 type Props = { steps: TimelineStep[]; className?: string; tone?: "dark" | "light" };
 
 /**
- * Numbered career sequence: a vertical rail on mobile, a horizontal rail from lg up.
- * Every completed step should carry a source.
+ * The career as a railway line: two green rails (down on phones, across from lg)
+ * through numbered stations. Stations reached have a green ring; the next one is
+ * yellow. The track draws in once (still under reduced motion and Lite).
+ * Every station reached should carry a source.
  */
-export function Timeline({ steps, className, tone = "dark" }: Props) {
-  const rail = tone === "dark" ? "border-paper" : "border-forest";
+export function Timeline({ steps, className, tone = "light" }: Props) {
+  const dark = tone === "dark";
   return (
-    <ol
-      className={cn(
-        "grid gap-6 border-l-2 pl-6 lg:auto-cols-fr lg:grid-flow-col lg:gap-0 lg:border-l-0 lg:pl-0",
-        rail,
-        className,
-      )}
-    >
-      {steps.map((s, i) => (
-        <li
-          key={s.id}
-          className={cn(
-            "relative lg:border-t-2 lg:pt-7 lg:pr-4",
-            s.future ? "lg:border-dashed lg:border-current/40" : rail,
-          )}
-        >
-          <span
-            aria-hidden
-            className={cn(
-              "absolute top-1.5 -left-[1.95rem] size-4 rounded-full border-2 lg:-top-[0.6rem] lg:left-0",
-              tone === "dark" ? "border-paper" : "border-forest",
-              s.future ? "bg-transparent" : "bg-ember",
-            )}
-          />
-          <span className="t-figure text-ember-bright text-3xl lg:text-4xl" aria-hidden>
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <h3 className="font-display mt-2 text-xl leading-tight lg:text-2xl">{s.title}</h3>
-          <p className="mt-1 font-bold tabular-nums">{s.period}</p>
-          {s.body && <p className="mt-1.5 text-sm opacity-85">{s.body}</p>}
-          {s.sourceIds && s.sourceIds.length > 0 && (
-            <SourceBadge
-              ids={s.sourceIds}
-              tone={tone === "dark" ? "light" : "default"}
-              className="-ml-3"
+    <div className={cn("relative", className)}>
+      <span
+        aria-hidden
+        className={cn(
+          "track-draw absolute top-3 bottom-0 left-[7px] w-[10px] border-x-[3px]",
+          "lg:top-[7px] lg:right-0 lg:bottom-auto lg:left-0 lg:h-[10px] lg:w-auto lg:border-x-0 lg:border-y-[3px]",
+          dark ? "border-white/70" : "border-green",
+        )}
+      />
+      <ol className="relative grid gap-8 lg:auto-cols-fr lg:grid-flow-col lg:gap-4">
+        {steps.map((s, i) => (
+          <li key={s.id} className="relative pl-12 lg:pt-12 lg:pl-0">
+            <span
+              aria-hidden
+              className={cn(
+                "absolute top-0 left-0 size-6 rounded-full border-[3px]",
+                s.future
+                  ? "border-iron bg-yellow"
+                  : dark
+                    ? "bg-iron border-white"
+                    : "border-green bg-white",
+              )}
             />
-          )}
-        </li>
-      ))}
-    </ol>
+            <span className="t-eyebrow" aria-hidden>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3
+              className={cn(
+                "font-display mt-2 text-xl leading-tight font-semibold lg:text-2xl",
+                dark ? "text-white" : "text-green-deep",
+              )}
+            >
+              {s.title}
+            </h3>
+            <p className="mt-1 font-semibold tabular-nums">
+              {s.future ? <span className="bg-yellow text-iron px-1.5">{s.period}</span> : s.period}
+            </p>
+            {s.body && (
+              <p className={cn("mt-1.5 text-sm", dark ? "text-white/85" : "text-muted")}>
+                {s.body}
+              </p>
+            )}
+            {s.sourceIds && s.sourceIds.length > 0 && (
+              <SourceBadge ids={s.sourceIds} tone={dark ? "light" : "default"} className="-ml-3" />
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

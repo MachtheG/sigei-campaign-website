@@ -11,7 +11,7 @@ export function MenuButton() {
       type="button"
       onClick={openMenu}
       aria-haspopup="dialog"
-      className="press border-paper/40 text-paper inline-flex min-h-11 items-center gap-2 rounded border px-4 text-sm font-bold"
+      className="press border-iron/30 hover:border-iron text-iron inline-flex min-h-11 items-center gap-2 border-2 px-4 text-sm font-semibold"
     >
       <Menu aria-hidden className="size-4" />
       {t("menu")}

@@ -21,7 +21,7 @@ export function HomePriorities() {
       </ul>
       <Link
         href="/kazi-iendelee"
-        className={buttonVariants({ variant: "brand", size: "lg", className: "mt-8" })}
+        className={buttonVariants({ variant: "secondary", size: "lg", className: "mt-8" })}
       >
         {t("cta")}
       </Link>

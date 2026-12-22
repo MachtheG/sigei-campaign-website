@@ -1,36 +1,18 @@
 @import "tailwindcss";
 
-/* ───────── Design tokens ─────────
-   Palette: deep tea-green primary, UDA yellow accent (placeholder hex until the
-   official one is supplied), warm off-white ground, near-black ink. */
+/* ───────── Design tokens: the Reli palette (docs/COLOR-LOCK.md) ─────────
+   Flat colour only: no gradients, no glow, no shadows. Never yellow text on white. */
 :root {
-  /* Approved palette, Checkpoint 2 (docs/COLOR-LOCK.md §5) */
-  --ink: #0b1a14;
-  --ink-deep: #07110d;
-  --forest: #123d2c;
-  --forest-2: #1a5a40;
-  --paper: #f3efe6;
-  --ember: #c47a3d;
-  --ember-text: #8a4f22;
-  /* Ember for text on dark or photo grounds (≥4.5:1 on ink, ≥3:1 through the scrims). */
-  --ember-bright: #e3a26a;
-  --uda: #f5b800;
-
-  /* Semantic roles (used across every page) */
-  --bg: var(--paper);
-  --surface: #ffffff;
-  --fg: var(--ink);
-  --muted: #3d4a43;
-  --line: #ddd6c6;
-  --brand: var(--forest);
-  --brand-2: var(--forest-2);
-  --on-brand: var(--paper);
-  --link: var(--forest);
-  --accent: var(--uda);
-  --on-accent: var(--ink);
-  --deep: var(--ink);
-  --clay: var(--ember);
-  --sky: #e3ebe5;
+  --bg: #ffffff;
+  --bg-soft: #fff9e0;
+  --yellow: #ffc20e;
+  --yellow-deep: #e0a800;
+  --green: #0b7a3b;
+  --green-deep: #0b4f2e;
+  --iron: #22272a;
+  --brick: #8c5a3c;
+  --muted: #5b625e;
+  --rule: #ece6d6;
 
   /* Spacing */
   --gutter: clamp(1rem, 0.4rem + 2.6vw, 4rem);
@@ -45,31 +27,23 @@
   --dur-slow: 550ms;
 }
 
+/* Closed palette: Tailwind's default colours are cleared, so only these classes exist.
+   `npm run check:colors` fails on any other colour class or hex. */
 @theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-fg: var(--fg);
+  --color-*: initial;
+  --color-white: var(--bg);
+  --color-soft: var(--bg-soft);
+  --color-yellow: var(--yellow);
+  --color-yellow-deep: var(--yellow-deep);
+  --color-green: var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-iron: var(--iron);
+  --color-brick: var(--brick);
   --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-brand: var(--brand);
-  --color-brand-2: var(--brand-2);
-  --color-on-brand: var(--on-brand);
-  --color-link: var(--link);
-  --color-deep: var(--deep);
-  --color-clay: var(--clay);
-  --color-sky: var(--sky);
-  --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  --color-ink: var(--ink);
-  --color-ink-deep: var(--ink-deep);
-  --color-forest: var(--forest);
-  --color-paper: var(--paper);
-  --color-ember: var(--ember);
-  --color-ember-text: var(--ember-text);
-  --color-ember-bright: var(--ember-bright);
-  --color-uda: var(--uda);
-  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-rule: var(--rule);
+  --font-display: var(--font-bodoni), Didot, Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --tracking-kicker: 0.16em;
 }
 
 /* ───────── Base ───────── */
@@ -80,7 +54,7 @@ html {
 }
 body {
   background: var(--bg);
-  color: var(--fg);
+  color: var(--iron);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -93,23 +67,28 @@ body {
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.02;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.04;
     text-wrap: balance;
   }
 }
 p {
   text-wrap: pretty;
 }
+/* Focus: iron outline with a yellow halo, visible on every ground. */
 :focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px solid var(--iron);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--yellow);
+}
+.band-iron :focus-visible {
+  outline-color: var(--yellow);
+  box-shadow: none;
 }
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--yellow);
+  color: var(--iron);
 }
 
 .skip-link {
@@ -117,60 +96,138 @@ p {
   left: 1rem;
   top: -4rem;
   z-index: 100;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--yellow);
+  color: var(--iron);
+  border: 2px solid var(--iron);
   padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
   font-weight: 600;
 }
 .skip-link:focus {
   top: 1rem;
 }
 
-/* Type scale (mobile first, 375px → 1440px) */
-.t-display {
-  font-family: var(--font-display);
-  font-size: clamp(2.875rem, 1.6rem + 5.4vw, 5.75rem);
-  font-weight: 400;
-  line-height: 0.96;
-  letter-spacing: -0.025em;
+/* Type, surfaces and marks live in the components layer, so a utility class can override them. */
+@layer components {
+  /* Type scale (mobile first, 375px → 1440px). Bodoni Moda 600; second lines italic 500. */
+  .t-display {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+  }
+  .t-h1 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    font-size: clamp(2.375rem, 1.5rem + 3.8vw, 4.25rem);
+    font-weight: 600;
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.04;
+  }
+  .t-h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.005em;
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+    font-weight: 600;
+    line-height: 1.12;
+  }
+  .t-lead {
+    font-size: clamp(1.125rem, 0.6vw + 1rem, 1.3125rem);
+    line-height: 1.5;
+  }
+  /* Kicker: DM Sans 12px / 600 / 0.16em, brick. Iron on yellow, yellow on iron. */
+  .t-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brick);
+  }
+  .on-yellow .t-eyebrow {
+    color: var(--iron);
+  }
+  .band-iron .t-eyebrow {
+    color: var(--yellow);
+  }
+  .t-figure {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1;
+  }
+  /* The second line of a two-line headline: italic, medium. */
+  .t-second {
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  /* ───────── Reli surfaces and marks ───────── */
+  .on-yellow {
+    background: var(--yellow);
+    color: var(--iron);
+  }
+  .band-iron {
+    background: var(--iron);
+    color: var(--bg);
+  }
+  /* 48 × 6 yellow bar above a kicker */
+  .kicker-bar {
+    display: block;
+    width: 3rem;
+    height: 6px;
+    background: var(--yellow);
+  }
+  .on-yellow .kicker-bar {
+    background: var(--iron);
+  }
+  /* Caption with a yellow bar on its left */
+  .caption-bar {
+    border-left: 4px solid var(--yellow);
+    padding-left: 0.75rem;
+  }
+  /* A figure underlined with a thick yellow bar (iron on yellow) */
+  .figure-bar {
+    display: inline-block;
+    border-bottom: 6px solid var(--yellow);
+    padding-bottom: 0.125rem;
+  }
+  .on-yellow .figure-bar {
+    border-bottom-color: var(--iron);
+  }
 }
-.t-h1 {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-  font-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.5rem);
-  font-weight: 400;
+
+/* Section headings: a yellow kicker bar above, green-deep type (iron on yellow, white on iron).
+   In @layer components so a utility class can still override the colour. */
+@layer components {
+  .reli-heading {
+    color: var(--green-deep);
+  }
+  .reli-heading::before {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 6px;
+    margin-bottom: 1.25rem;
+    background: var(--yellow);
+  }
+  .on-yellow .reli-heading {
+    color: var(--iron);
+  }
+  .on-yellow .reli-heading::before {
+    background: var(--iron);
+  }
+  .band-iron .reli-heading {
+    color: var(--bg);
+  }
 }
-.t-h2 {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-  font-size: clamp(2.125rem, 1.4rem + 3vw, 4rem);
-  font-weight: 400;
-  line-height: 1;
-}
-.t-h3 {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
-  font-weight: 400;
-  line-height: 1.12;
-}
-.t-lead {
-  font-size: clamp(1.125rem, 0.6vw + 1rem, 1.375rem);
-  line-height: 1.45;
-}
-.t-eyebrow {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.t-figure {
-  font-family: var(--font-display);
-  font-variant-numeric: lining-nums tabular-nums;
-  line-height: 1;
-}
-/* Split headline: each line after the first steps in (A's print rhythm) */
+
+/* Split headline: each line after the first steps in */
 .split-line {
   display: block;
 }
@@ -189,25 +246,8 @@ p {
   padding-inline: var(--gutter);
 }
 
-/* Duotone: grayscale image multiplied over ember, then lightened with ink.
-   Shadows go to ink, highlights to ember. Landscapes only, never portraits. */
-.duotone {
-  background: var(--ember);
-  isolation: isolate;
-}
-.duotone-img {
-  filter: grayscale(1) contrast(1.15);
-  mix-blend-mode: multiply;
-}
-.duotone-ink {
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-  mix-blend-mode: lighten;
-  pointer-events: none;
-}
-/* Scroll-driven reveal (no JS). Visible by default everywhere else. */
-/* Rise only, no fade: text stays at full contrast at every moment of the animation. */
+/* Scroll-driven reveal (no JS). Visible by default everywhere else.
+   Rise only, no fade: text stays at full contrast at every moment of the animation. */
 @keyframes reveal-in {
   from {
     transform: translateY(24px);
@@ -222,56 +262,14 @@ p {
     }
   }
 }
-/* Slow hero parallax: scroll-driven, no JS. Off for reduced motion and Lite. */
-@keyframes hero-drift {
-  from {
-    transform: scale(1.08) translateY(0);
-  }
-  to {
-    transform: scale(1.08) translateY(6%);
-  }
-}
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    html:not([data-lite="1"]) .hero-parallax .duotone-img {
-      animation: hero-drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-  }
-}
-/* Soft-edged portrait that blends into the landscape (approved hero). */
-.portrait-blend {
-  -webkit-mask-image: radial-gradient(ellipse 44% 44% at 50% 45%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 44% 44% at 50% 45%, #000 55%, transparent 100%);
-}
 
-/* ───────── Placeholder & imagery ───────── */
-.ph-green {
-  --a: #11553f;
-  --b: #0b3d2e;
-  --c: #07281e;
-}
-.ph-deep {
-  --a: #14a05a;
-  --b: #0b6b3a;
-  --c: #064424;
-}
-.ph-clay {
-  --a: #ffd54a;
-  --b: #f5b800;
-  --c: #c28f00;
-}
-.ph-amber {
-  --a: #b9791a;
-  --b: #8a5a12;
-  --c: #523308;
-}
+/* ───────── Placeholder ───────── */
+/* A labelled box where a real photo is still to come: flat soft ground, dashed iron edge. */
 .ph {
-  background:
-    radial-gradient(120% 80% at 70% 0%, rgb(255 194 14 / 0.12), transparent 55%),
-    linear-gradient(160deg, var(--a, #11553f) 0%, var(--b, #0b3d2e) 60%, var(--c, #07281e) 100%);
-  color: #e9f2ec;
+  background: var(--bg-soft);
+  color: var(--iron);
+  outline: 2px dashed rgb(34 39 42 / 0.45);
+  outline-offset: -2px;
 }
 
 /* ───────── Motion ───────── */
@@ -327,6 +325,7 @@ p {
   transition:
     transform 160ms var(--ease-out),
     background-color 160ms ease,
+    border-color 160ms ease,
     color 160ms ease;
 }
 .press:active {
@@ -424,21 +423,33 @@ html[data-lite="1"] .lite-hide {
   display: block;
 }
 
-/* Timeline: the spine draws itself as the list scrolls through the viewport */
-@keyframes spine {
+/* The railway line: the track draws itself once as it scrolls into view
+   (down on phones, across from lg). Still under reduced motion and Lite. */
+@keyframes track-down {
   from {
     transform: scaleY(0);
   }
-  to {
-    transform: scaleY(1);
+}
+@keyframes track-across {
+  from {
+    transform: scaleX(0);
   }
 }
 @supports (animation-timeline: view()) {
-  .tl-spine {
-    transform-origin: top;
-    animation: spine linear both;
-    animation-timeline: view();
-    animation-range: entry 10% cover 70%;
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-lite="1"]) .track-draw {
+      transform-origin: top;
+      animation: track-down linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 60%;
+    }
+    /* .track-down stays vertical at every width (the record timeline). */
+    @media (min-width: 1024px) {
+      html:not([data-lite="1"]) .track-draw:not(.track-down) {
+        transform-origin: left;
+        animation-name: track-across;
+      }
+    }
   }
 }
 

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { Fraunces, Public_Sans } from "next/font/google";
+import { Bodoni_Moda, DM_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -13,12 +13,15 @@ import { routing } from "@/lib/i18n/routing";
 import { SITE_URL } from "@/lib/utils";
 import "../globals.css";
 
-const display = Fraunces({
+// Reli type: Bodoni Moda (600, italic 500 for second lines) for display, DM Sans for text.
+const display = Bodoni_Moda({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-bodoni",
   display: "swap",
 });
-const body = Public_Sans({ subsets: ["latin"], variable: "--font-public-sans", display: "swap" });
+const body = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
 
 // Namespaces that client components read (keeps the payload small for mobile data).
 const CLIENT_NAMESPACES = [
@@ -31,7 +34,7 @@ const CLIENT_NAMESPACES = [
 ] as const;
 
 export const viewport: Viewport = {
-  themeColor: "#0b1a14",
+  themeColor: "#ffc20e",
   width: "device-width",
   initialScale: 1,
 };

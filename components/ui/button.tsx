@@ -3,18 +3,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/** shadcn-style Button: Radix Slot + cva. 44px minimum tap target. */
+/**
+ * shadcn-style Button: Radix Slot + cva. 44px minimum tap target.
+ * Reli: flat, square, 2px border. accent = primary (yellow, iron text, iron border on hover);
+ * secondary = white with a yellow border; onYellow for yellow bands; onIron / outlineLight for the iron band.
+ */
 export const buttonVariants = cva(
-  "press inline-flex min-h-11 items-center justify-center gap-2 rounded px-6 text-base font-semibold whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50",
+  "press inline-flex min-h-11 items-center justify-center gap-2 border-2 px-6 text-base font-semibold whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        accent: "bg-accent text-on-accent hover:brightness-95",
-        brand: "bg-brand text-on-brand hover:bg-brand-2",
-        outline: "border-2 border-current bg-transparent hover:bg-fg/5",
-        ghost: "bg-transparent hover:bg-fg/5",
-        paper: "bg-paper text-ink hover:bg-white",
-        outlineLight: "border-2 border-paper text-paper bg-transparent hover:bg-paper/10",
+        accent: "border-yellow bg-yellow text-iron hover:border-iron active:bg-yellow-deep",
+        secondary: "border-yellow bg-white text-iron hover:border-iron",
+        onYellow: "border-iron bg-iron text-white hover:bg-white hover:text-iron",
+        outline: "border-iron/40 bg-transparent text-iron hover:border-iron",
+        ghost: "border-transparent bg-transparent hover:bg-iron/5",
+        onIron: "border-yellow bg-yellow text-iron hover:border-white",
+        outlineLight: "border-white/60 bg-transparent text-white hover:border-yellow",
       },
       size: { default: "", lg: "min-h-14 px-8 text-lg", sm: "min-h-11 px-4 text-sm" },
     },

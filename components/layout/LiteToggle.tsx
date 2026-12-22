@@ -14,18 +14,23 @@ export function LiteToggle({ tone = "default" }: { tone?: "default" | "light" })
         aria-checked={lite}
         aria-label={t("label")}
         onClick={() => setLite(!lite)}
-        className="press inline-flex min-h-11 items-center gap-3 rounded-full pr-1 text-sm font-semibold"
+        className="press inline-flex min-h-11 items-center gap-3 pr-1 text-sm font-semibold"
       >
         <span
           className={cn(
-            "relative h-7 w-12 rounded-full transition-colors",
-            lite ? "bg-accent" : tone === "light" ? "bg-white/25" : "bg-fg/25",
+            "relative h-7 w-12 border-2 transition-colors",
+            lite
+              ? "border-iron bg-yellow"
+              : tone === "light"
+                ? "border-white/70"
+                : "border-iron/60",
           )}
         >
           <span
             className={cn(
-              "absolute top-1 left-1 size-5 rounded-full bg-white transition-transform",
-              lite && "!bg-on-accent translate-x-5",
+              "absolute top-0.5 left-0.5 size-5 transition-transform",
+              tone === "light" ? "bg-white" : "bg-iron/60",
+              lite && "!bg-iron translate-x-5",
             )}
           />
         </span>

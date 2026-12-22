@@ -12,15 +12,13 @@ export function PriorityCard({ commitment: c, index, className }: Props) {
   const t = useTranslations("common");
   const n = String(index + 1).padStart(2, "0");
   return (
-    <article
-      className={cn("border-line bg-surface flex flex-col gap-3 rounded-md border p-6", className)}
-    >
+    <article className={cn("bg-soft border-yellow flex flex-col gap-3 border-l-4 p-6", className)}>
       <div className="flex items-center justify-between gap-3">
-        <span className="t-figure text-forest text-[2.5rem]" aria-hidden>
+        <span className="t-figure text-green-deep text-[2.5rem]" aria-hidden>
           {n}
         </span>
         {c.status === "draft" && (
-          <span className="bg-uda text-ink rounded-full px-2.5 py-0.5 text-xs font-bold tracking-wider">
+          <span className="bg-yellow text-iron px-2.5 py-0.5 text-xs font-semibold tracking-[0.16em]">
             {t("draft.badge")}
           </span>
         )}
@@ -32,7 +30,7 @@ export function PriorityCard({ commitment: c, index, className }: Props) {
       <p className="text-muted text-sm">{t(`priority.lever.${c.lever}`)}</p>
       <Link
         href={`/kazi-iendelee#${c.id}`}
-        className="text-forest mt-auto inline-flex min-h-11 items-center font-bold underline-offset-4 hover:underline"
+        className="text-green mt-auto inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline"
       >
         {t("priority.readMore")}
         <span className="sr-only">: {pick(c.title, locale)}</span> →

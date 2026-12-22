@@ -2,6 +2,8 @@
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { Lockup } from "@/components/brand/Lockup";
+import { SleeperDivider } from "@/components/brand/SleeperDivider";
 import { buttonVariants } from "@/components/ui/button";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -43,31 +45,32 @@ export function MobileNav() {
       ref={ref}
       onClose={() => setOpen(false)}
       aria-label={t("nav.menu")}
-      className="bg-ink text-paper backdrop:bg-ink fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none p-0"
+      className="text-iron fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-white p-0 backdrop:bg-white"
     >
       {open && (
         <div className="shell flex h-full flex-col overflow-y-auto pt-3 pb-8">
           <div className="flex items-center justify-between">
-            <span className="font-display text-2xl">{t("site.short")}</span>
+            <Lockup />
             <button
               type="button"
               onClick={close}
               aria-label={t("a11y.closeMenu")}
-              className="press bg-paper/10 inline-flex size-12 items-center justify-center rounded"
+              className="press border-iron hover:bg-soft inline-flex size-12 items-center justify-center border-2"
               autoFocus
             >
               <X aria-hidden />
             </button>
           </div>
-          <nav aria-label={t("a11y.mainNav")} className="mt-6 flex-1">
+          <SleeperDivider className="mt-4" />
+          <nav aria-label={t("a11y.mainNav")} className="mt-4 flex-1">
             <NavLinks large onNavigate={close} />
           </nav>
           <div className="mt-8 flex flex-col gap-3">
-            <LanguageToggle tone="light" />
+            <LanguageToggle />
             <a
               href="/api/election.ics"
               download
-              className="inline-flex min-h-11 items-center underline underline-offset-4"
+              className="decoration-yellow inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-4"
             >
               {t("navNew.calendar")}
             </a>
@@ -78,7 +81,7 @@ export function MobileNav() {
             >
               {t("footer.donate")}
             </Link>
-            <LiteToggle tone="light" />
+            <LiteToggle />
           </div>
         </div>
       )}

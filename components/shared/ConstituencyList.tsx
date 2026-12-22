@@ -19,21 +19,21 @@ export function ConstituencyList({ className, linked = true }: Props) {
   const total = rows.reduce((n, c) => n + c.voters2022, 0);
   return (
     <div className={className}>
-      <ol className="border-line border-b">
+      <ol className="border-rule border-b">
         {rows.map((c, i) => {
           const inner = (
             <>
-              <span className="font-display text-ember-text" aria-hidden>
+              <span className="t-eyebrow" aria-hidden>
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="font-display text-2xl sm:text-[2.125rem]">
+              <span className="font-display text-green-deep text-2xl font-semibold sm:text-[2.125rem]">
                 {pick(c.name, locale)}
               </span>
               <span className="text-[0.9375rem] font-semibold tabular-nums sm:text-base">
                 {t("voters", { count: formatNumber(c.voters2022, locale) })}
               </span>
               {linked && (
-                <span aria-hidden className="hidden text-right sm:block">
+                <span aria-hidden className="text-green hidden text-right sm:block">
                   →
                 </span>
               )}
@@ -43,9 +43,9 @@ export function ConstituencyList({ className, linked = true }: Props) {
             "grid min-h-11 grid-cols-[2.5rem_1fr] items-baseline gap-x-3 py-4 sm:grid-cols-[4rem_1fr_auto_2rem] sm:py-5",
           );
           return (
-            <li key={c.id} className="border-line border-t">
+            <li key={c.id} className="border-rule border-t">
               {linked ? (
-                <Link href={`/bomet/${c.id}`} className={cn(row, "press hover:text-forest")}>
+                <Link href={`/bomet/${c.id}`} className={cn(row, "press hover:bg-soft")}>
                   {inner}
                 </Link>
               ) : (

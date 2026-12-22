@@ -8,7 +8,7 @@ import { ShareButton } from "./ShareButton";
 import { SourceBadge } from "./SourceBadge";
 import { StatCounter } from "./StatCounter";
 
-type Props = { stat: Stat; className?: string; tone?: "paper" | "white" };
+type Props = { stat: Stat; className?: string; tone?: "paper" | "white" | "onYellow" };
 
 const precision = (d: string) => (d.length === 4 ? "year" : d.length === 7 ? "month" : "day");
 
@@ -28,26 +28,34 @@ export function StatCard({ stat, className, tone = "paper" }: Props) {
     <article
       id={`stat-${stat.id}`}
       className={cn(
-        "border-forest flex scroll-mt-32 flex-col gap-2.5 border-t-[3px] p-5 sm:p-6",
-        tone === "paper" ? "bg-paper" : "bg-surface",
+        "flex scroll-mt-32 flex-col gap-2.5 border-2 p-5 sm:p-6",
+        tone === "onYellow"
+          ? "border-iron bg-white"
+          : tone === "paper"
+            ? "border-rule bg-white"
+            : "border-rule bg-soft",
         className,
       )}
     >
-      <p className="t-figure text-forest text-[2.75rem] sm:text-5xl">
-        <StatCounter value={value} decimals={stat.decimals} suffix={stat.suffix} />
+      <p className="t-figure text-green-deep text-[2.75rem] sm:text-5xl">
+        <span className="figure-bar">
+          <StatCounter value={value} decimals={stat.decimals} suffix={stat.suffix} />
+        </span>
       </p>
-      <h3 className="font-sans text-base leading-snug font-semibold tracking-normal">{label}</h3>
+      <h3 className="mt-1 font-sans text-base leading-snug font-semibold tracking-normal">
+        {label}
+      </h3>
       <p className="text-muted">{pick(stat.note, locale)}</p>
       {asOf && (
         <p className="text-muted text-sm">{t("stat.asOf", { date: formatDate(asOf, locale) })}</p>
       )}
-      <div className="border-line mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t pt-2">
+      <div className="border-rule mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t pt-2">
         {lead && (
           <a
             href={lead.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-link inline-flex min-h-11 items-center text-sm font-semibold underline-offset-4 hover:underline"
+            className="text-green inline-flex min-h-11 items-center text-sm font-semibold underline-offset-4 hover:underline"
           >
             {lead.outlet}
             {leadDate ? ` · ${formatDate(leadDate, locale, precision(leadDate))}` : ""} ↗
@@ -67,7 +75,7 @@ export function StatCard({ stat, className, tone = "paper" }: Props) {
         />
       </div>
       {stat.sourceIds.some((id) => !sources[id]?.verified) && (
-        <p className="text-sm font-semibold">⚠ {t("source.notVerified")}</p>
+        <p className="text-sm font-semibold">{t("source.notVerified")}</p>
       )}
       {stat.sourceIds.length > 1 && <SourceBadge ids={stat.sourceIds} className="-ml-3" />}
     </article>

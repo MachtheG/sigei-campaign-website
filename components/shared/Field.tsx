@@ -30,7 +30,7 @@ export function Field({ id, label, error, hint, children }: Props) {
 }
 
 export const inputCls = cn(
-  "min-h-12 w-full rounded-xl border-2 border-line bg-bg px-4 text-base text-fg placeholder:text-muted/70",
-  "focus-visible:border-brand focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50",
+  "min-h-12 w-full border-2 border-rule bg-white px-4 text-base text-iron placeholder:text-muted/70",
+  "focus-visible:border-green-deep focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-yellow/50",
   "aria-[invalid=true]:border-red-600",
 );

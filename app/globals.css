@@ -71,6 +71,12 @@ body {
     letter-spacing: -0.01em;
     line-height: 1.04;
     text-wrap: balance;
+    color: var(--green-deep);
+  }
+  /* On yellow and iron grounds, headings take the ground's text colour. */
+  .on-yellow :is(h1, h2, h3, h4),
+  .band-iron :is(h1, h2, h3, h4) {
+    color: inherit;
   }
 }
 p {
@@ -225,6 +231,22 @@ p {
   .band-iron .reli-heading {
     color: var(--bg);
   }
+}
+
+/* Contrast guard for yellow grounds (unlayered, so it beats utility classes):
+   green, muted and brick text fall below 4.5:1 on yellow, so they darken there. */
+.on-yellow .text-green {
+  color: var(--green-deep);
+}
+.on-yellow .text-muted,
+.on-yellow .text-brick {
+  color: var(--iron);
+}
+
+/* One dark band per page: when a page ends on the iron CTA band, white space
+   keeps it apart from the iron footer. */
+main:has(> .band-iron:last-child) + footer {
+  margin-top: var(--section);
 }
 
 /* Split headline: each line after the first steps in */

@@ -112,11 +112,11 @@
     "pageUrl": "https://commons.wikimedia.org/wiki/File:RainbowBometcounty.jpg"
   },
   "hero-main": {
-    "title": "Sen. Kiprotich Hillary Sigei: official member portrait",
-    "author": "Parliament of Kenya",
-    "license": "Official portrait (client preview; permission to be confirmed)",
+    "title": "Sen. Wakili Hillary Sigei: campaign studio portrait (yellow tie)",
+    "author": "Sigei 2027 campaign",
+    "license": "campaign photo",
     "licenseUrl": "",
-    "pageUrl": "https://www.parliament.go.ke/the-senate/sen-wakili-hillary-kiprotich-sigei-cbs-mp"
+    "pageUrl": ""
   },
   "portrait-formal": {
     "title": "Sen. Kiprotich Hillary Sigei: official member portrait",
@@ -131,5 +131,33 @@
     "license": "Public domain",
     "licenseUrl": "",
     "pageUrl": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Bomet_County.png"
+  },
+  "portrait-studio": {
+    "title": "Sen. Wakili Hillary Sigei: campaign studio portrait (navy suit)",
+    "author": "Sigei 2027 campaign",
+    "license": "campaign photo",
+    "licenseUrl": "",
+    "pageUrl": ""
+  },
+  "events-speaking": {
+    "title": "Sen. Wakili Hillary Sigei speaking outdoors",
+    "author": "Sigei 2027 campaign",
+    "license": "campaign photo",
+    "licenseUrl": "",
+    "pageUrl": ""
+  },
+  "community-sports": {
+    "title": "Footballers with a tournament trophy",
+    "author": "Sigei 2027 campaign",
+    "license": "campaign photo",
+    "licenseUrl": "",
+    "pageUrl": ""
+  },
+  "media-interview": {
+    "title": "Sen. Wakili Hillary Sigei: television interview",
+    "author": "[[TO CONFIRM: broadcaster]]",
+    "license": "used with permission",
+    "licenseUrl": "",
+    "pageUrl": ""
   }
 }

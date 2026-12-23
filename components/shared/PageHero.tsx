@@ -29,7 +29,7 @@ export function PageHero({ ns, image, eyebrow, children }: Props) {
       {image && (
         <span
           aria-hidden
-          className="bg-yellow absolute inset-x-0 bottom-0 -z-10 h-56 md:inset-y-0 md:right-0 md:left-auto md:h-auto md:w-[36%]"
+          className="bg-yellow absolute inset-x-0 bottom-0 -z-10 h-56 md:inset-y-0 md:right-0 md:left-auto md:h-auto md:w-[44%]"
         />
       )}
       <div

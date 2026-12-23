@@ -29,7 +29,7 @@ export function LetterFromSenator() {
           </div>
         </div>
         <SenatorImage
-          id="portrait-formal"
+          id="portrait-studio"
           sizes="(min-width: 768px) 256px, 60vw"
           className="w-3/5 md:w-full"
           compact

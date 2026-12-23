@@ -26,7 +26,7 @@ export const journey: Milestone[] = [
     year: "1999",
     title: { en: "Tenwek High School", sw: "Shule ya Upili ya Tenwek" },
     body: { en: "Completed KCSE in 1999.", sw: "Alihitimu KCSE mwaka 1999." },
-    photoId: "kaplong-hills",
+    photoId: "rainbow-farmland",
     sourceIds: ["parliament-profile"],
   },
   {
@@ -45,7 +45,7 @@ export const journey: Milestone[] = [
     year: "2006",
     title: { en: "Kenya School of Law", sw: "Shule ya Sheria ya Kenya" },
     body: { en: "Advocates' professional training.", sw: "Mafunzo ya kitaaluma ya mawakili." },
-    photoId: "portrait-formal",
+    photoId: "portrait-studio",
     sourceIds: ["parliament-profile"],
   },
   {
@@ -70,7 +70,7 @@ export const journey: Milestone[] = [
       en: "Master of Laws while practising.",
       sw: "Shahada ya Uzamili ya Sheria akiwa anatekeleza sheria.",
     },
-    photoId: "kaplong-hills",
+    photoId: "farmers-tea",
     sourceIds: ["parliament-profile"],
   },
   {
@@ -78,7 +78,7 @@ export const journey: Milestone[] = [
     year: "2013",
     title: { en: "Managing Partner, SMS Advocates LLP", sw: "Mshirika Mkuu, SMS Advocates LLP" },
     body: { en: "Leads the firm to this day.", sw: "Anaongoza kampuni hadi leo." },
-    photoId: "portrait-formal",
+    photoId: "hero-main",
     sourceIds: ["parliament-profile"],
   },
   {

@@ -1,9 +1,9 @@
 {
   "hero-main": {
-    "src": "/images/senator/_opt/hero-main-627.webp",
-    "width": 627,
-    "height": 418,
-    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAQCdASoQAAsAA4BaJaACdAYwxL0hNtQA/glYPA6U15ob3XZor6Mi7F3EVZRhBdBTwyS0OJoHHRwSHNv2ZU2qfxdb9VMd3gYD0xj9p3Cu1sHM2R9ab/OUYc4QUZrEb+EGMjme4AA="
+    "src": "/images/senator/_opt/hero-main-480.webp",
+    "width": 397,
+    "height": 400,
+    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQAgCdASoQABAAA4BaJYwAAv1R5azM8XwgAP74ulsAr7svODpHH2/+Ap1Ipgjdyk9r21UaI1JMbhSBkf/QphK7k8nhAZf9ZeixvsMj1BSmb0ld1E2WmS14YbGlKxp1HhuKVD4yDiv2vrIMAAA="
   },
   "senate-bill": {
     "src": "/images/senator/_opt/senate-bill-2400.webp",
@@ -47,11 +47,23 @@
     "height": 479,
     "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwAgCdASoQAAoAA4BaJZACsAD1cWfjcU8SgAD+9/PPLrZJNTbcOrFsh8HnvC5jyjRjqRZzTlJPF86TYAjZtTqlYm/meCAA"
   },
+  "rainbow-farmland": {
+    "src": "/images/senator/_opt/rainbow-farmland-2400.webp",
+    "width": 2400,
+    "height": 1800,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAwAA4BaJbACdAED97exbIAA/tOe/vwc1x3IdOAC8Vtq+y2eae57UuAp8IeP2OBbls3fQL55FUAA"
+  },
   "community-elders": {
     "src": "/images/senator/_opt/community-elders-2400.webp",
     "width": 2400,
     "height": 1948,
     "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQAgCdASoQAA0AA4BaJQBYdu4A8D4xTU3U8AAA/vMi6GnzJzmuSGRzcfLJXssZgpzx/iQNf3eyFLnMI/h9eb3dE8M7jWUmrgLx0YdbGujkqjDbw3qdWT8RrzF0WYAAAAA="
+  },
+  "community-sports": {
+    "src": "/images/senator/_opt/community-sports-750.webp",
+    "width": 750,
+    "height": 500,
+    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQAgCdASoQAAsAA4BaJQBOgMVV5T34WKQtaAAA/rIuOdDwxZsm1vDzWnGPvoYtWvw3b4wBJDpr/P+/5iBdyKiKpP43kbl6XHxOCLJDbZhKvHl4858bueAoNZIbabJh/7l+a1ViTJTXfcOAAAA="
   },
   "community-women": {
     "src": "/images/senator/_opt/community-women-2400.webp",
@@ -64,6 +76,12 @@
     "width": 2400,
     "height": 1600,
     "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAQCdASoQAAsAA4BaJYgCdDiMwJ032BAA/h2tC3jfHnRKlQYtarqJQGKf9FlTjwS5SMuIVsIwSWWcYWnL9IveNvzVezRVa+1kKf4yUeSBpgrPJ6p+C1O1wEibwMbCzxVOAAAA"
+  },
+  "dairy-farm": {
+    "src": "/images/senator/_opt/dairy-farm-2400.webp",
+    "width": 2400,
+    "height": 1800,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAwAA4BaJZgC7AEO6pFe1VwAAP7VFTSCuyL3q2dOzAhy4zvED4smVBUqPUWuH/FEhqX3NNVk4SHRtstDmwt09uW/sgLdeixAAA=="
   },
   "farmers-meeting": {
     "src": "/images/senator/_opt/farmers-meeting-2400.webp",
@@ -89,22 +107,28 @@
     "height": 418,
     "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAQCdASoQAAsAA4BaJaACdAYwxL0hNtQA/glYPA6U15ob3XZor6Mi7F3EVZRhBdBTwyS0OJoHHRwSHNv2ZU2qfxdb9VMd3gYD0xj9p3Cu1sHM2R9ab/OUYc4QUZrEb+EGMjme4AA="
   },
-  "dairy-farm": {
-    "src": "/images/senator/_opt/dairy-farm-2400.webp",
-    "width": 2400,
-    "height": 1800,
-    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAwAA4BaJZgC7AEO6pFe1VwAAP7VFTSCuyL3q2dOzAhy4zvED4smVBUqPUWuH/FEhqX3NNVk4SHRtstDmwt09uW/sgLdeixAAA=="
-  },
-  "rainbow-farmland": {
-    "src": "/images/senator/_opt/rainbow-farmland-2400.webp",
-    "width": 2400,
-    "height": 1800,
-    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAwAA4BaJbACdAED97exbIAA/tOe/vwc1x3IdOAC8Vtq+y2eae57UuAp8IeP2OBbls3fQL55FUAA"
+  "portrait-studio": {
+    "src": "/images/senator/_opt/portrait-studio-480.webp",
+    "width": 445,
+    "height": 449,
+    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwAgCdASoQABAAA4BaJQBOgMXcq266EcCWQAD++LnDovO3oHQF9WeH4Ml9IT1lY2fioNda2L6St0hk7W98wtNrKU6cqe8A8golsXbhhcgsYV7/Vb3OeHjMzwwXHXmF+gWXEaZON2XaAAAA"
   },
   "events-rally": {
     "src": "/images/senator/_opt/events-rally-1648.webp",
     "width": 1648,
     "height": 448,
     "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAQAA4BaJQBOgBukYAPiAAD+ihDtBY5tb7B/Z6povni99e4wgNx1HO29SMdmFgS3Yd3vaPGZkgAA"
+  },
+  "events-speaking": {
+    "src": "/images/senator/_opt/events-speaking-554.webp",
+    "width": 554,
+    "height": 552,
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAgCdASoQABAAA4BaJagCdAYu5yc+mZUWNaBquAAA/uguwoVehTj9wiQUuU7j1eR7ZnbLC1IiSijaZ5nRbP2vGXWfVx2K4oeBT4emAVXbsAjncAwTWz6kgnet/q4UZSrbub9/gAA="
+  },
+  "media-interview": {
+    "src": "/images/senator/_opt/media-interview-712.webp",
+    "width": 712,
+    "height": 431,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoQAAoAA4BaJZQCdAEXS5IDaRsAAAD57XN8Ukk3JpeZxRYMiF68WUntMVN+aSXkEpE83/gIpw+LCVVrM099fVoknPPpE6vJgAuCaWkwAAA="
   }
 }

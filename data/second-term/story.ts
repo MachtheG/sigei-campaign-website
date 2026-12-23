@@ -19,7 +19,7 @@ export const chapters: ChapterDef[] = [
   },
   {
     id: "sauti",
-    photoId: "senate-floor",
+    photoId: "media-interview",
     value: 2,
     suffix: "×",
     sourceIds: ["standard-chair-2022", "eastleigh-chair-2025"],
@@ -37,7 +37,7 @@ export const chapters: ChapterDef[] = [
       "standard-gbv-2026",
     ],
   },
-  { id: "iendelee", photoId: "events-rally", value: null, sourceIds: ["iebc-date-notice"] },
+  { id: "iendelee", photoId: "events-speaking", value: null, sourceIds: ["iebc-date-notice"] },
 ];
 
 /** "Why him": each reason is backed by a record stat or timeline event. */

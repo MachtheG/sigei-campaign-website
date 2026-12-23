@@ -12,6 +12,9 @@ Only items the campaign owns are listed here. Research items still open are in `
 - Real photos for every slot in `docs/SHOT-LIST.md` (hero ≥ 2400 px wide), with date, location, credit and press-approval flag.
 - Written permission to use the official Parliament portrait (currently "client preview").
 - A licensed Bomet landscape for the hero backdrop (tea hills at dusk or morning mist), plus Bomet town for the closing image. Commons stand-ins are used until then.
+- **Full-size originals of the five campaign photos added in December 2026** (hero-main, portrait-studio, events-speaking, media-interview, community-sports). The copies supplied are only 397–750 px wide, so they look soft on large screens.
+- **Name of the TV station** for the interview still (`media-interview`, used on /news and /story). Its credit reads "[[TO CONFIRM: broadcaster]], used with permission" until then.
+- Date and place for the outdoor speaking photo (`events-speaking`) and the football tournament photo (`community-sports`), so the captions can say more than what the photo shows.
 
 ## Brand & party
 
@@ -31,7 +34,7 @@ Only items the campaign owns are listed here. Research items still open are in `
 
 - The Senator's sign-off on each of the six Kazi Iendelee priorities (all marked Draft).
 - The Senator to edit and sign the "Letter from the Senator" (draft; signature placeholder).
-- Native Kiswahili review of the slogans, letter, story chapters and the new timeline entries.
+- Native Kiswahili review of the slogans, letter, story chapters, the new timeline entries and the new photo captions (events-speaking, media-interview, community-sports).
 
 ## Facts only the campaign can supply
 

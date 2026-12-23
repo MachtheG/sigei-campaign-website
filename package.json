@@ -15,7 +15,8 @@
     "check:sources": "tsx scripts/check-sources.ts",
     "check:i18n": "tsx scripts/check-translations.ts",
     "check:colors": "tsx scripts/check-colors.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.6",

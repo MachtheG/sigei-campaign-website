@@ -5,20 +5,21 @@ import { cn } from "@/lib/utils";
 
 /**
  * shadcn-style Button: Radix Slot + cva. 44px minimum tap target.
- * Reli: flat, square, 2px border. accent = primary (yellow, iron text, iron border on hover);
- * secondary = white with a yellow border; onYellow for yellow bands; onIron / outlineLight for the iron band.
+ * Ngao: flat, square, 2px border. The calls to action (accent, onYellow, onGreen) speak in the
+ * rally voice: Montserrat Black, uppercase. accent = primary (yellow, ink text, ink border on hover);
+ * secondary = white with a green border; onYellow for yellow bands; onGreen / outlineLight for green bands.
  */
 export const buttonVariants = cva(
-  "press inline-flex min-h-11 items-center justify-center gap-2 border-2 px-6 text-base font-semibold whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50",
+  "press inline-flex min-h-11 items-center justify-center gap-2 border-2 px-6 py-2 text-center text-base leading-tight font-semibold select-none disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        accent: "border-yellow bg-yellow text-iron hover:border-iron active:bg-yellow-deep",
-        secondary: "border-yellow bg-white text-iron hover:border-iron",
-        onYellow: "border-iron bg-iron text-white hover:bg-white hover:text-iron",
-        outline: "border-iron/40 bg-transparent text-iron hover:border-iron",
-        ghost: "border-transparent bg-transparent hover:bg-iron/5",
-        onIron: "border-yellow bg-yellow text-iron hover:border-white",
+        accent: "rally-btn border-yellow bg-yellow text-ink hover:border-ink active:bg-yellow-deep",
+        secondary: "border-green-deep text-green-deep hover:bg-soft bg-white font-bold",
+        onYellow: "rally-btn border-ink bg-ink text-white hover:bg-white hover:text-ink",
+        outline: "border-ink/40 bg-transparent text-ink hover:border-ink",
+        ghost: "border-transparent bg-transparent hover:bg-ink/5",
+        onGreen: "rally-btn border-yellow bg-yellow text-ink hover:border-white",
         outlineLight: "border-white/60 bg-transparent text-white hover:border-yellow",
       },
       size: { default: "", lg: "min-h-14 px-8 text-lg", sm: "min-h-11 px-4 text-sm" },

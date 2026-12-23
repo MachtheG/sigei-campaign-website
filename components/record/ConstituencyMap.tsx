@@ -68,7 +68,7 @@ export function ConstituencyMap() {
                     textAnchor="middle"
                     fontSize="4.4"
                     fontWeight="700"
-                    fill={active ? "#22272a" : "#ffffff"}
+                    fill={active ? "#141a16" : "#ffffff"}
                     className="pointer-events-none select-none"
                   >
                     {pick(c.name, locale)}

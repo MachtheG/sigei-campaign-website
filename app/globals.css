@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
-/* ───────── Design tokens: the Reli palette (docs/COLOR-LOCK.md) ─────────
-   Flat colour only: no gradients, no glow, no shadows. Never yellow text on white. */
+/* ───────── Design tokens: the Ngao palette (docs/COLOR-LOCK.md) ─────────
+   Shield, beads, party. Flat colour only: no gradients, no glow, no shadows.
+   Text on yellow is always ink. Bead red is a thin accent (labels, edges), never a fill. */
 :root {
   --bg: #ffffff;
-  --bg-soft: #fff9e0;
+  --bg-soft: #f4f6f1;
   --yellow: #ffc20e;
   --yellow-deep: #e0a800;
   --green: #0b7a3b;
   --green-deep: #0b4f2e;
-  --iron: #22272a;
-  --brick: #8c5a3c;
-  --muted: #5b625e;
-  --rule: #ece6d6;
+  --ink: #141a16;
+  --bead: #b23a2e;
+  --muted: #4f5b53;
+  --rule: #e3e8e1;
 
   /* Spacing */
   --gutter: clamp(1rem, 0.4rem + 2.6vw, 4rem);
@@ -37,12 +38,13 @@
   --color-yellow-deep: var(--yellow-deep);
   --color-green: var(--green);
   --color-green-deep: var(--green-deep);
-  --color-iron: var(--iron);
-  --color-brick: var(--brick);
+  --color-ink: var(--ink);
+  --color-bead: var(--bead);
   --color-muted: var(--muted);
   --color-rule: var(--rule);
-  --font-display: var(--font-bodoni), Didot, Georgia, serif;
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-dm-serif), Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-rally: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --tracking-kicker: 0.16em;
 }
 
@@ -54,12 +56,14 @@ html {
 }
 body {
   background: var(--bg);
-  color: var(--iron);
+  color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.6;
   overflow-x: clip;
   text-rendering: optimizeLegibility;
+  /* DM Serif Display has one weight: never fake a bold. */
+  font-synthesis-weight: none;
 }
 @layer base {
   h1,
@@ -67,34 +71,34 @@ body {
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.04;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    line-height: 1.06;
     text-wrap: balance;
     color: var(--green-deep);
   }
-  /* On yellow and iron grounds, headings take the ground's text colour. */
+  /* On yellow and green grounds, headings take the ground's text colour. */
   .on-yellow :is(h1, h2, h3, h4),
-  .band-iron :is(h1, h2, h3, h4) {
+  .band-green :is(h1, h2, h3, h4) {
     color: inherit;
   }
 }
 p {
   text-wrap: pretty;
 }
-/* Focus: iron outline with a yellow halo, visible on every ground. */
+/* Focus: ink outline with a yellow halo, visible on every ground. */
 :focus-visible {
-  outline: 2px solid var(--iron);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
   box-shadow: 0 0 0 5px var(--yellow);
 }
-.band-iron :focus-visible {
+.band-green :focus-visible {
   outline-color: var(--yellow);
   box-shadow: none;
 }
 ::selection {
   background: var(--yellow);
-  color: var(--iron);
+  color: var(--ink);
 }
 
 .skip-link {
@@ -103,8 +107,8 @@ p {
   top: -4rem;
   z-index: 100;
   background: var(--yellow);
-  color: var(--iron);
-  border: 2px solid var(--iron);
+  color: var(--ink);
+  border: 2px solid var(--ink);
   padding: 0.75rem 1rem;
   font-weight: 600;
 }
@@ -114,138 +118,152 @@ p {
 
 /* Type, surfaces and marks live in the components layer, so a utility class can override them. */
 @layer components {
-  /* Type scale (mobile first, 375px → 1440px). Bodoni Moda 600; second lines italic 500. */
+  /* Type scale (mobile first, 375px → 1440px). DM Serif Display 400; highlighted phrases italic. */
   .t-display {
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
-    font-weight: 600;
+    font-size: clamp(3rem, 1.7rem + 5.6vw, 6.25rem);
+    font-weight: 400;
     line-height: 0.98;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
   }
   .t-h1 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
-    font-size: clamp(2.375rem, 1.5rem + 3.8vw, 4.25rem);
-    font-weight: 600;
+    font-size: clamp(2.5rem, 1.6rem + 3.8vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.02;
   }
   .t-h2 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
-    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
-    font-weight: 600;
+    font-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.625rem);
+    font-weight: 400;
     line-height: 1.04;
   }
   .t-h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.005em;
-    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
-    font-weight: 600;
-    line-height: 1.12;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 400;
+    line-height: 1.1;
   }
   .t-lead {
     font-size: clamp(1.125rem, 0.6vw + 1rem, 1.3125rem);
-    line-height: 1.5;
+    line-height: 1.55;
   }
-  /* Kicker: DM Sans 12px / 600 / 0.16em, brick. Iron on yellow, yellow on iron. */
+  /* Label: Manrope 12px / 700 / 0.16em, bead red. Ink on yellow, yellow on green. */
   .t-eyebrow {
     font-family: var(--font-sans);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--brick);
+    color: var(--bead);
   }
   .on-yellow .t-eyebrow {
-    color: var(--iron);
+    color: var(--ink);
   }
-  .band-iron .t-eyebrow {
+  .band-green .t-eyebrow {
     color: var(--yellow);
   }
+  /* Figures: the rally voice (Montserrat Black), lining and tabular. */
   .t-figure {
-    font-family: var(--font-display);
-    font-weight: 600;
+    font-family: var(--font-rally);
+    font-weight: 900;
     font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.01em;
     line-height: 1;
   }
-  /* The second line of a two-line headline: italic, medium. */
+  /* The rally voice: hashtags, banners, stats and calls to action. Short lines only. */
+  .rally {
+    font-family: var(--font-rally);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+  }
+  /* Calls to action in the rally voice, sized down a step (uppercase Montserrat runs wide). */
+  .rally-btn {
+    font-family: var(--font-rally);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 0.875em;
+  }
+  /* The second line of a two-line headline: italic. */
   .t-second {
     font-style: italic;
-    font-weight: 500;
+  }
+  /* The signature move: a yellow highlighter bar behind the key phrase, like a
+     marker on a printed bill. Always ink on the yellow. */
+  .hl {
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 0 0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
-  /* ───────── Reli surfaces and marks ───────── */
+  /* ───────── Ngao surfaces and marks ───────── */
   .on-yellow {
     background: var(--yellow);
-    color: var(--iron);
+    color: var(--ink);
   }
-  .band-iron {
-    background: var(--iron);
+  .band-green {
+    background: var(--green-deep);
     color: var(--bg);
   }
-  /* 48 × 6 yellow bar above a kicker */
+  /* A short beadwork strip above a label: the people's band, in miniature. */
   .kicker-bar {
     display: block;
-    width: 3rem;
-    height: 6px;
-    background: var(--yellow);
+    width: 3.5rem;
+    height: 10px;
+    background: url("/brand/bead-strip.svg") left center / auto 100% repeat-x;
   }
-  .on-yellow .kicker-bar {
-    background: var(--iron);
-  }
-  /* Caption with a yellow bar on its left */
+  /* Caption with a thin bead-red edge on its left */
   .caption-bar {
-    border-left: 4px solid var(--yellow);
+    border-left: 2px solid var(--bead);
     padding-left: 0.75rem;
   }
-  /* A figure underlined with a thick yellow bar (iron on yellow) */
+  /* A figure underlined with a yellow bar (ink on yellow grounds) */
   .figure-bar {
     display: inline-block;
     border-bottom: 6px solid var(--yellow);
     padding-bottom: 0.125rem;
   }
   .on-yellow .figure-bar {
-    border-bottom-color: var(--iron);
+    border-bottom-color: var(--ink);
   }
 }
 
-/* Section headings: a yellow kicker bar above, green-deep type (iron on yellow, white on iron).
+/* Section headings: a beadwork strip above, Ngao green type (ink on yellow, white on green).
    In @layer components so a utility class can still override the colour. */
 @layer components {
-  .reli-heading {
+  .ngao-heading {
     color: var(--green-deep);
   }
-  .reli-heading::before {
+  .ngao-heading::before {
     content: "";
     display: block;
-    width: 3rem;
-    height: 6px;
+    width: 3.5rem;
+    height: 10px;
     margin-bottom: 1.25rem;
-    background: var(--yellow);
+    background: url("/brand/bead-strip.svg") left center / auto 100% repeat-x;
   }
-  .on-yellow .reli-heading {
-    color: var(--iron);
+  .on-yellow .ngao-heading {
+    color: var(--ink);
   }
-  .on-yellow .reli-heading::before {
-    background: var(--iron);
-  }
-  .band-iron .reli-heading {
+  .band-green .ngao-heading {
     color: var(--bg);
   }
 }
 
 /* Contrast guard for yellow grounds (unlayered, so it beats utility classes):
-   green, muted and brick text fall below 4.5:1 on yellow, so they darken there. */
-.on-yellow .text-green {
-  color: var(--green-deep);
-}
-.on-yellow .text-muted,
-.on-yellow .text-brick {
-  color: var(--iron);
+   text on yellow is always ink. */
+.on-yellow :is(.text-green, .text-green-deep, .text-muted, .text-bead) {
+  color: var(--ink);
 }
 
-/* One dark band per page: when a page ends on the iron CTA band, white space
-   keeps it apart from the iron footer. */
-main:has(> .band-iron:last-child) + footer {
+/* One dark band per page: when a page ends on the green CTA band, white space
+   keeps it apart from the green footer. */
+main:has(> .band-green:last-child) + footer {
   margin-top: var(--section);
 }
 
@@ -286,11 +304,11 @@ main:has(> .band-iron:last-child) + footer {
 }
 
 /* ───────── Placeholder ───────── */
-/* A labelled box where a real photo is still to come: flat soft ground, dashed iron edge. */
+/* A labelled box where a real photo is still to come: flat soft ground, dashed ink edge. */
 .ph {
   background: var(--bg-soft);
-  color: var(--iron);
-  outline: 2px dashed rgb(34 39 42 / 0.45);
+  color: var(--ink);
+  outline: 2px dashed rgb(20 26 22 / 0.45);
   outline-offset: -2px;
 }
 
@@ -445,7 +463,7 @@ html[data-lite="1"] .lite-hide {
   display: block;
 }
 
-/* The railway line: the track draws itself once as it scrolls into view
+/* The centre ridge: the line draws itself once as it scrolls into view
    (down on phones, across from lg). Still under reduced motion and Lite. */
 @keyframes track-down {
   from {

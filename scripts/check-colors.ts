@@ -1,6 +1,6 @@
 /**
  * Colour lock (docs/COLOR-LOCK.md). Fails when app/, components/ or lib/ use:
- *  - a hex colour outside the Reli palette, or
+ *  - a hex colour outside the Ngao palette, or
  *  - a colour class from Tailwind's default palette or from the retired tokens.
  * Tailwind 4 drops unknown classes silently, so this is the guard.
  */
@@ -9,20 +9,20 @@ import path from "node:path";
 
 const PALETTE = [
   "#ffffff",
-  "#fff9e0",
+  "#f4f6f1",
   "#ffc20e",
   "#e0a800",
   "#0b7a3b",
   "#0b4f2e",
-  "#22272a",
-  "#8c5a3c",
-  "#5b625e",
-  "#ece6d6",
+  "#141a16",
+  "#b23a2e",
+  "#4f5b53",
+  "#e3e8e1",
 ];
 const DEFAULTS =
   "black|(?:slate|gray|zinc|neutral|stone|red|orange|amber|lime|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(?:-\\d{2,3})?|(?:yellow|green)-\\d{2,3}";
 const RETIRED =
-  "ink|ink-deep|paper|forest|forest-2|ember|ember-text|ember-bright|uda|brand|brand-2|on-brand|link|accent|on-accent|surface|line|fg|bg|clay|deep";
+  "iron|brick|ink-deep|paper|forest|forest-2|ember|ember-text|ember-bright|uda|brand|brand-2|on-brand|link|accent|on-accent|surface|line|fg|bg|clay|deep";
 const CLASS = new RegExp(
   `(?<![\\w-])(?:bg|text|border(?:-[trblxyse])?|outline|ring|fill|stroke|decoration|divide|caret|placeholder|from|to|via|accent|shadow)-(?:${DEFAULTS}|${RETIRED})(?![\\w-])`,
   "g",
@@ -55,7 +55,7 @@ for (const f of files) {
 }
 
 if (problems.length) {
-  console.error(`✗ ${problems.length} colour(s) outside the Reli palette:\n` + problems.join("\n"));
+  console.error(`✗ ${problems.length} colour(s) outside the Ngao palette:\n` + problems.join("\n"));
   process.exit(1);
 }
 console.log(`✓ check:colors: ${files.length} files, ${PALETTE.length} locked colours`);

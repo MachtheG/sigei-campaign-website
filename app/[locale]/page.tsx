@@ -6,6 +6,7 @@ import { EntryCards } from "@/components/home/EntryCards";
 import { HomeBomet } from "@/components/home/HomeBomet";
 import { HomeClosing } from "@/components/home/HomeClosing";
 import { HomeHero } from "@/components/home/HomeHero";
+import { HomeIdea } from "@/components/home/HomeIdea";
 import { HomePriorities } from "@/components/home/HomePriorities";
 import { HomeStats } from "@/components/home/HomeStats";
 import { PromiseBanner } from "@/components/home/PromiseBanner";
@@ -54,6 +55,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Order fixed by the brief (§3); top strip, header and footer come from the layout. */}
       <HomeHero />
       <PromiseBanner />
+      <HomeIdea />
       <EntryCards />
       <HomeStats />
       <CareerTimeline />

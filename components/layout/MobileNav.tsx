@@ -3,7 +3,7 @@ import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Lockup } from "@/components/brand/Lockup";
-import { SleeperDivider } from "@/components/brand/SleeperDivider";
+import { BeadBand } from "@/components/brand/BeadBand";
 import { buttonVariants } from "@/components/ui/button";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -45,23 +45,23 @@ export function MobileNav() {
       ref={ref}
       onClose={() => setOpen(false)}
       aria-label={t("nav.menu")}
-      className="text-iron fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-white p-0 backdrop:bg-white"
+      className="text-ink fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-white p-0 backdrop:bg-white"
     >
       {open && (
         <div className="shell flex h-full flex-col overflow-y-auto pt-3 pb-8">
           <div className="flex items-center justify-between">
-            <Lockup />
+            <Lockup withParty />
             <button
               type="button"
               onClick={close}
               aria-label={t("a11y.closeMenu")}
-              className="press border-iron hover:bg-soft inline-flex size-12 items-center justify-center border-2"
+              className="press border-ink hover:bg-soft inline-flex size-12 items-center justify-center border-2"
               autoFocus
             >
               <X aria-hidden />
             </button>
           </div>
-          <SleeperDivider className="mt-4" />
+          <BeadBand className="mt-4" />
           <nav aria-label={t("a11y.mainNav")} className="mt-4 flex-1">
             <NavLinks large onNavigate={close} />
           </nav>

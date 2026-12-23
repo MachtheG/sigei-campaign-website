@@ -16,7 +16,7 @@ export function Commitments() {
       className="mx-auto max-w-7xl scroll-mt-20 px-4 py-14 sm:px-6 md:py-24 lg:px-8"
     >
       <SectionHeading id="st-commitments" title={t("title")} lead={t("lead")} />
-      <p className="bg-yellow text-iron mt-6 px-5 py-4 font-semibold">{t("draftBanner")}</p>
+      <p className="bg-yellow text-ink mt-6 px-5 py-4 font-semibold">{t("draftBanner")}</p>
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
         {commitments.map((c, i) => (
           <Reveal
@@ -27,7 +27,7 @@ export function Commitments() {
             className="bg-soft scroll-mt-32 p-6 sm:p-8"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="bg-yellow text-iron px-3 py-1 text-xs font-semibold">
+              <span className="bg-yellow text-ink px-3 py-1 text-xs font-semibold">
                 {d("badge")}
               </span>
               <span className="bg-soft text-green px-3 py-1 text-sm font-semibold">

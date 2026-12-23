@@ -4,14 +4,15 @@
     "description": "Seneta Wakili Hillary Sigei, Seneta wa Bomet: rekodi, hadithi na rasimu ya mpango wa muhula wa pili katika uchaguzi wa 10 Agosti 2027."
   },
   "hero": {
-    "eyebrow": "Kaunti ya Bomet · 2022 · 2027",
-    "line1": "Seneta Wakili",
-    "line2": "Hillary Sigei.",
-    "taglineSw": "Mtoto wa Bomet, anaomba muhula wa pili.",
-    "tagline": "A son of Bomet, asking for a second term.",
+    "eyebrow": "Seneta · Kaunti ya Bomet · 2022–2027",
+    "line1": "Sauti Yetu.",
+    "line2": "Ngao Yetu.",
+    "taglineSw": "Seneta ana kazi mbili: kuisemea Bomet jijini Nairobi, na kulinda pesa na ugatuzi ambavyo ni mali ya Bomet. Sigei anafanya zote mbili.",
+    "tagline": "“Our voice. Our shield.” A senator has two jobs: to speak for Bomet in Nairobi, and to guard the money and devolution that belong to Bomet. Sigei does both.",
     "ctaRecord": "Tazama rekodi",
     "ctaPledge": "Ahidi kuunga mkono",
-    "proofLabel": "Rekodi kwa ufupi"
+    "proofLabel": "Rekodi kwa ufupi",
+    "name": "Seneta Wakili Hillary Sigei"
   },
   "proof": {
     "chair": "Mwenyekiti, Kamati ya Haki ya Seneti",
@@ -91,5 +92,21 @@
     "title": "Jiunge na kazi ya Bomet",
     "body": "Ahidi kuunga mkono, jitolee, au shiriki tovuti hii na mtu wa Bomet.",
     "cta": "Jiunge"
+  },
+  "idea": {
+    "eyebrow": "Wazo · The idea",
+    "title": "Ngao: ngao ya jadi",
+    "body1": "Ngao ndefu ya jadi ni alama ya mlinzi anayesimama mbele ya watu wake. Hiyo ndiyo kazi ya Seneti: huamua kiasi cha pesa kinachofika kaunti, na hukagua jinsi kinavyotumika.",
+    "body2": "Ukanda wa shanga kwenye ngao ni watu wa Bomet: shanga za akina mama, rangi za familia, jamii. Ngao inawalinda, na sauti yao imefumwa ndani yake.",
+    "pillarsLabel": "Sehemu nne za kazi",
+    "sauti": "Sauti: maswali ya Bomet yanafikishwa sakafuni pa Seneti.",
+    "ngao": "Ngao: kulinda mgao wa kaunti na ugatuzi.",
+    "hesabu": "Hesabu: kila shilingi inaelezwa kwa mpiga kura.",
+    "mashinani": "Mashinani: kazi ya Seneti inaletwa hadi kwenye wadi.",
+    "partsLabel": "Kuisoma nembo",
+    "ridge": "Mstari wa kati: uadilifu, unaokatika tu pale ukanda wa watu unapouvuka.",
+    "band": "Ukanda wa shanga: watu wa Bomet.",
+    "star": "Nyota ya mwongozo: kuulinda mgao wa kaunti.",
+    "leaves": "Majani ya chai: riziki ya Bomet, yaliyolindwa chini ya ngao."
   }
 }

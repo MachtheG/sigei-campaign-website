@@ -8,13 +8,13 @@ export function ElectionCountdown() {
   const t = useTranslations("elections.countdown");
   const c = useTranslations("common.countdown");
   return (
-    <section aria-labelledby="el-countdown" className="on-yellow border-iron border-y-2">
+    <section aria-labelledby="el-countdown" className="on-yellow border-ink border-y-2">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-24 lg:px-8">
         <h2 id="el-countdown" className="t-h2">
           {t("title")}
         </h2>
         <Countdown variant="large" className="mt-8" />
-        <p className="text-iron/80 mt-4">{c("date")}</p>
+        <p className="text-ink/80 mt-4">{c("date")}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href="/api/election.ics"
@@ -29,7 +29,7 @@ export function ElectionCountdown() {
             className={buttonVariants({
               size: "lg",
               variant: "outline",
-              className: "text-iron",
+              className: "text-ink",
             })}
           >
             {t("registered")} ↗
@@ -41,13 +41,13 @@ export function ElectionCountdown() {
             className={buttonVariants({
               size: "lg",
               variant: "ghost",
-              className: "text-iron",
+              className: "text-ink",
             })}
           >
             {t("iebc")} ↗
           </a>
         </div>
-        <p className="text-iron/80 mt-6 max-w-[60ch] text-sm">{t("note")}</p>
+        <p className="text-ink/80 mt-6 max-w-[60ch] text-sm">{t("note")}</p>
         <SourceBadge ids={ELECTION.sourceIds} className="mt-1 -ml-3" />
       </div>
     </section>

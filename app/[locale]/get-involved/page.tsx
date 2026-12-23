@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { alt, og } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { GetInvolvedHero } from "@/components/get-involved/GetInvolvedHero";
+import { RallyCall } from "@/components/get-involved/RallyCall";
 import { GetInvolvedPanels } from "@/components/get-involved/GetInvolvedPanels";
 
 export async function generateMetadata({
@@ -25,6 +26,7 @@ export default async function GetInvolvedPage({ params }: { params: Promise<{ lo
   return (
     <>
       <GetInvolvedHero />
+      <RallyCall />
       <GetInvolvedPanels />
     </>
   );

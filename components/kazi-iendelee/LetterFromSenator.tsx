@@ -16,7 +16,7 @@ export function LetterFromSenator() {
               {t("title")}
             </h2>
           </div>
-          <p className="bg-yellow text-iron mt-3 inline-block px-3 py-1 text-sm font-semibold">
+          <p className="bg-yellow text-ink mt-3 inline-block px-3 py-1 text-sm font-semibold">
             {d("badge")}: {t("draft")}
           </p>
           <div className="mt-6 space-y-4 text-lg">

@@ -3,11 +3,11 @@ import { IEBC_LINKS } from "@/data/election";
 import { buttonVariants } from "@/components/ui/button";
 import { Countdown } from "./Countdown";
 
-/** "Next stop: Term 2 · 10.08.2027" on the yellow band: the next station, ticking units and an .ics download. */
+/** "Election day · a second term" · 10.08.2027 on the yellow band: the date, ticking units and an .ics download. */
 export function CountdownBand() {
   const t = useTranslations("common.countdownBand");
   return (
-    <section aria-labelledby="countdown-band" className="on-yellow border-iron border-y-2">
+    <section aria-labelledby="countdown-band" className="on-yellow border-ink border-y-2">
       <div className="shell grid items-center gap-8 py-12 md:grid-cols-12 md:py-16">
         <div className="md:col-span-4">
           <span className="kicker-bar" aria-hidden />

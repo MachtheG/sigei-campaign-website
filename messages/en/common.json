@@ -8,11 +8,11 @@
     "name": "Sen. Wakili Hillary Sigei",
     "short": "Sigei",
     "role": "Senator for Bomet County",
-    "slogan": "Bomet's son. The work continues.",
+    "slogan": "Our voice. Our shield.",
     "coatOfArms": "Coat of arms of Bomet County",
     "roleShort": "Senator for Bomet",
     "lockupName": "Hillary Sigei",
-    "lockupSub": "Senator · Bomet County"
+    "lockupSub": "Seneta · Bomet County"
   },
   "nav": {
     "home": "Home",
@@ -119,8 +119,8 @@
     "cta": "Back to home"
   },
   "promise": {
-    "sw": "Sauti ya Bomet. Kazi Iendelee.",
-    "en": "Bomet's voice. The work continues."
+    "sw": "Sauti Yetu. Ngao Yetu.",
+    "en": "Our voice. Our shield."
   },
   "topStrip": {
     "label": "Countdown to election day",
@@ -129,7 +129,7 @@
     "donate": "Donate"
   },
   "countdownBand": {
-    "eyebrow": "Next stop: Term 2",
+    "eyebrow": "Election day · a second term",
     "date": "10.08.2027",
     "when": "Tuesday · polls open 6 am",
     "addToCalendar": "Add to calendar",
@@ -166,5 +166,23 @@
     "contact": "Contact",
     "privacy": "Privacy",
     "calendar": "Add 10 August 2027 to your calendar"
+  },
+  "brand": {
+    "slogan1": "Sauti Yetu.",
+    "slogan2": "Ngao Yetu.",
+    "sloganEn": "Our voice. Our shield.",
+    "secondTerm": "Ngao haibadilishwi vitani.",
+    "secondTermEn": "You don't change shields in the middle of battle.",
+    "secondTermLabel": "For a second term",
+    "hashtag1": "#NgaoYaBomet",
+    "hashtag2": "#SautiYetu",
+    "hashtagsLabel": "Share with",
+    "party": "UDA · Kazi ni Kazi",
+    "rallyLabel": "The rally call",
+    "rallyQ1": "Sauti yetu?",
+    "rallyQ2": "Ngao yetu?",
+    "rallyA": "Sigei!",
+    "rallyLead": "At every baraza and rally: the speaker calls, Bomet answers.",
+    "emblemTitle": "The Ngao emblem: a long shield with a beadwork band, a guiding star and tea leaves"
   }
 }

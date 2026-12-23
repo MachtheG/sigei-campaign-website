@@ -72,7 +72,7 @@ export function Countdown({ variant, className }: Props) {
           key={c.l}
           className={cn(
             "border-2 px-1 text-center",
-            variant === "band" ? "border-iron bg-white py-4" : "border-iron bg-yellow py-4 sm:py-8",
+            variant === "band" ? "border-ink bg-white py-4" : "border-ink bg-yellow py-4 sm:py-8",
           )}
         >
           <div
@@ -85,7 +85,7 @@ export function Countdown({ variant, className }: Props) {
           >
             <Roll value={c.v} />
           </div>
-          <div className="text-iron mt-2 text-xs font-semibold tracking-[0.16em] uppercase sm:text-sm">
+          <div className="text-ink mt-2 text-xs font-semibold tracking-[0.16em] uppercase sm:text-sm">
             {c.l}
           </div>
         </div>

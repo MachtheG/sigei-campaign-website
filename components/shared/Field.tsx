@@ -17,7 +17,7 @@ export function Field({ id, label, error, hint, children }: Props) {
       {children}
       {hint && !error && <p className="text-muted mt-1 text-sm">{hint}</p>}
       {error && (
-        <p id={`${id}-err`} role="alert" className="text-brick mt-1 text-sm font-semibold">
+        <p id={`${id}-err`} role="alert" className="text-bead mt-1 text-sm font-semibold">
           {error}
         </p>
       )}
@@ -26,7 +26,7 @@ export function Field({ id, label, error, hint, children }: Props) {
 }
 
 export const inputCls = cn(
-  "min-h-12 w-full border-2 border-rule bg-white px-4 text-base text-iron placeholder:text-muted/70",
+  "min-h-12 w-full border-2 border-rule bg-white px-4 text-base text-ink placeholder:text-muted/70",
   "focus-visible:border-green-deep focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-yellow/50",
-  "aria-[invalid=true]:border-brick",
+  "aria-[invalid=true]:border-bead",
 );

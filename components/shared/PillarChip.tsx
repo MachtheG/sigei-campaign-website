@@ -13,7 +13,7 @@ export function PillarChip({ pillar, className }: { pillar: PillarId; className?
     >
       <span
         aria-hidden
-        className="border-iron/40 size-2.5 rounded-full border"
+        className="border-ink/40 size-2.5 rounded-full border"
         style={{ background: PILLAR_COLORS[pillar] }}
       />
       {t(pillar)}

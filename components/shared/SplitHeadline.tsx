@@ -19,14 +19,14 @@ export function SplitHeadline({ lines, as = "h2", id, size = "h2", className, ac
   const Tag = as;
   const sizeClass = size === "display" ? "t-display" : size === "h1" ? "t-h1" : "t-h2";
   return (
-    <Tag id={id} className={cn("reli-heading", sizeClass, className)}>
+    <Tag id={id} className={cn("ngao-heading", sizeClass, className)}>
       {lines.map((line, i) => (
         <span
           key={i}
           className={cn(
             "split-line",
             lines.length > 1 && i === lines.length - 1 && "t-second",
-            accentLast && i === lines.length - 1 && "text-brick",
+            accentLast && i === lines.length - 1 && "text-bead",
           )}
           data-indent={Math.min(i, 2)}
         >

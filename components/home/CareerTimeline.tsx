@@ -15,7 +15,7 @@ const STEPS = [
   { id: "s7", period: "10.08.2027", future: true },
 ] as const;
 
-/** The road so far as a railway line, with the Kaplong hills framed beside the headline. */
+/** The road so far along the centre ridge, with the Kaplong hills framed beside the headline. */
 export function CareerTimeline() {
   const t = useTranslations("home.career");
   const steps: TimelineStep[] = STEPS.map((s) => ({

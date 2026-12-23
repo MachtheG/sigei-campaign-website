@@ -12,7 +12,7 @@ export function TopStrip() {
   const state = useCountdown(60_000);
   const days = state?.phase === "before" ? state.remaining.days : null;
   return (
-    <div className="on-yellow border-iron border-b-2">
+    <div className="on-yellow border-ink border-b-2">
       <div className="shell flex h-11 items-center justify-between gap-4 text-sm sm:justify-center sm:gap-6">
         <Link
           href="/elections"

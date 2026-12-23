@@ -18,7 +18,7 @@ export function PriorityCard({ commitment: c, index, className }: Props) {
           {n}
         </span>
         {c.status === "draft" && (
-          <span className="bg-yellow text-iron px-2.5 py-0.5 text-xs font-semibold tracking-[0.16em]">
+          <span className="bg-yellow text-ink px-2.5 py-0.5 text-xs font-semibold tracking-[0.16em]">
             {t("draft.badge")}
           </span>
         )}

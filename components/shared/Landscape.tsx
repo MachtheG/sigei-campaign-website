@@ -15,7 +15,7 @@ type Props = {
 
 /**
  * A photo in full colour, exactly as taken: no tint, no scrim, and no text on
- * top (Reli: text sits on flat colour beside the photo). Places are decorative
+ * top (Ngao: text sits on flat colour beside the photo). Places are decorative
  * (alt=""; the caption sits beside them); photos of the Senator keep their alt text.
  */
 export function Landscape({ id, sizes, priority, className, position }: Props) {

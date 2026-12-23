@@ -30,7 +30,7 @@ export function LanguageToggle({ tone = "default" }: { tone?: "default" | "light
       aria-label={t("language")}
       className={cn(
         "inline-flex border-2 p-0.5",
-        tone === "light" ? "border-white/60" : "border-iron",
+        tone === "light" ? "border-white/60" : "border-ink",
         pending && "opacity-70",
       )}
     >
@@ -45,10 +45,10 @@ export function LanguageToggle({ tone = "default" }: { tone?: "default" | "light
           className={cn(
             "press min-h-11 min-w-11 px-3 text-sm font-semibold",
             locale === code
-              ? "bg-yellow text-iron"
+              ? "bg-yellow text-ink"
               : tone === "light"
                 ? "text-white"
-                : "text-iron hover:bg-soft",
+                : "text-ink hover:bg-soft",
           )}
         >
           {label}

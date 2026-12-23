@@ -36,7 +36,7 @@ export function BillTracker() {
                       className={cn(
                         "grid size-9 shrink-0 place-items-center rounded-full text-sm font-semibold",
                         s.state === "done" && "border-green text-green border-[3px] bg-white",
-                        s.state === "current" && "border-iron bg-yellow text-iron border-[3px]",
+                        s.state === "current" && "border-ink bg-yellow text-ink border-[3px]",
                         s.state === "pending" && "border-rule text-muted border-2 border-dashed",
                       )}
                     >

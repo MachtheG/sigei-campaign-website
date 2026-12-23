@@ -22,7 +22,7 @@ export function GalleryFilter({ value, onChange }: Props) {
           onClick={() => onChange(o)}
           className={cn(
             "press min-h-11 shrink-0 px-4 text-sm font-semibold",
-            value === o ? "bg-yellow text-iron" : "bg-soft hover:bg-iron/10",
+            value === o ? "bg-yellow text-ink" : "bg-soft hover:bg-ink/10",
           )}
         >
           {t(o)}

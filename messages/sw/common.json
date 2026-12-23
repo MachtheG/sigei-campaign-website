@@ -8,7 +8,7 @@
     "name": "Seneta Wakili Hillary Sigei",
     "short": "Sigei",
     "role": "Seneta wa Kaunti ya Bomet",
-    "slogan": "Mtoto wa Bomet. Kazi Iendelee.",
+    "slogan": "Sauti Yetu. Ngao Yetu.",
     "coatOfArms": "Nembo ya Kaunti ya Bomet",
     "roleShort": "Seneta wa Bomet",
     "lockupName": "Hillary Sigei",
@@ -119,8 +119,8 @@
     "cta": "Rudi nyumbani"
   },
   "promise": {
-    "sw": "Sauti ya Bomet. Kazi Iendelee.",
-    "en": "Bomet's voice. The work continues."
+    "sw": "Sauti Yetu. Ngao Yetu.",
+    "en": "Our voice. Our shield."
   },
   "topStrip": {
     "label": "Siku zilizobaki hadi uchaguzi",
@@ -129,7 +129,7 @@
     "donate": "Changia"
   },
   "countdownBand": {
-    "eyebrow": "Kituo kijacho: Muhula wa 2",
+    "eyebrow": "Siku ya uchaguzi · muhula wa pili",
     "date": "10.08.2027",
     "when": "Jumanne · vituo vinafunguliwa saa 12 asubuhi",
     "addToCalendar": "Weka kwenye kalenda",
@@ -166,5 +166,23 @@
     "contact": "Wasiliana",
     "privacy": "Faragha",
     "calendar": "Weka 10 Agosti 2027 kwenye kalenda"
+  },
+  "brand": {
+    "slogan1": "Sauti Yetu.",
+    "slogan2": "Ngao Yetu.",
+    "sloganEn": "Our voice. Our shield.",
+    "secondTerm": "Ngao haibadilishwi vitani.",
+    "secondTermEn": "You don't change shields in the middle of battle.",
+    "secondTermLabel": "Kwa muhula wa pili",
+    "hashtag1": "#NgaoYaBomet",
+    "hashtag2": "#SautiYetu",
+    "hashtagsLabel": "Shiriki kwa",
+    "party": "UDA · Kazi ni Kazi",
+    "rallyLabel": "Wito wa mkutano",
+    "rallyQ1": "Sauti yetu?",
+    "rallyQ2": "Ngao yetu?",
+    "rallyA": "Sigei!",
+    "rallyLead": "Katika kila baraza na mkutano: msemaji anaita, Bomet inajibu.",
+    "emblemTitle": "Nembo ya Ngao: ngao ndefu yenye ukanda wa shanga, nyota ya mwongozo na majani ya chai"
   }
 }

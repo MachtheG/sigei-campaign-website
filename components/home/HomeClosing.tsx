@@ -3,7 +3,7 @@ import { FramedLandscape } from "@/components/shared/FramedLandscape";
 
 /**
  * Closing: Bomet's farmland framed beside a short identity block and the trust
- * line. A white section, so the iron CTA band above and the iron footer below stay apart.
+ * line. A white section, so the ink CTA band above and the ink footer below stay apart.
  */
 export function HomeClosing() {
   const t = useTranslations("home.closing");

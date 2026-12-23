@@ -3,8 +3,10 @@ import { setRequestLocale } from "next-intl/server";
 import { ConstituencyList } from "@/components/shared/ConstituencyList";
 import { CountdownBand } from "@/components/shared/CountdownBand";
 import { CTABand } from "@/components/shared/CTABand";
-import { CornerTicks } from "@/components/brand/CornerTicks";
-import { SleeperDivider } from "@/components/brand/SleeperDivider";
+import { BeadBand } from "@/components/brand/BeadBand";
+import { Lockup } from "@/components/brand/Lockup";
+import { ShieldEmblem } from "@/components/brand/ShieldEmblem";
+import { ShieldMark } from "@/components/brand/ShieldMark";
 import { FramedLandscape } from "@/components/shared/FramedLandscape";
 import { EntryCard } from "@/components/shared/EntryCard";
 import { PriorityCard } from "@/components/shared/PriorityCard";
@@ -18,16 +20,16 @@ import { commitments } from "@/data/second-term/commitments";
 export const metadata: Metadata = { title: "Styleguide", robots: { index: false, follow: false } };
 
 const swatches = [
-  ["bg-white", "white #ffffff · page", ""],
-  ["bg-soft", "soft #fff9e0 · cards", ""],
-  ["bg-yellow", "yellow #ffc20e · signal", "text-iron"],
-  ["bg-yellow-deep", "yellow-deep #e0a800 · pressed", "text-iron"],
-  ["bg-green", "green #0b7a3b · rails, links", "text-white"],
-  ["bg-green-deep", "green-deep #0b4f2e · headings", "text-white"],
-  ["bg-iron", "iron #22272a · text, iron band", "text-white"],
-  ["bg-brick", "brick #8c5a3c · kickers", "text-white"],
-  ["bg-muted", "muted #5b625e · secondary text", "text-white"],
-  ["bg-rule", "rule #ece6d6 · hairlines", ""],
+  ["bg-green-deep", "Ngao Green #0b4f2e · headings, dark bands", "text-white"],
+  ["bg-green", "UDA Green #0b7a3b · links, icons", "text-white"],
+  ["bg-yellow", "UDA Yellow #ffc20e · highlights, buttons", "text-ink"],
+  ["bg-bead", "Bead Red #b23a2e · labels, thin edges", "text-white"],
+  ["bg-ink", "Ink #141a16 · body text", "text-white"],
+  ["bg-white", "White #ffffff · background", ""],
+  ["bg-yellow-deep", "yellow-deep #e0a800 · pressed", "text-ink"],
+  ["bg-soft", "mist #f4f6f1 · cards", ""],
+  ["bg-muted", "muted #4f5b53 · secondary text", "text-white"],
+  ["bg-rule", "rule #e3e8e1 · hairlines", ""],
 ];
 
 const H = ({ children }: { children: React.ReactNode }) => (
@@ -59,7 +61,7 @@ export default async function Styleguide({ params }: { params: Promise<{ locale:
         </section>
 
         <section>
-          <H>Type: Bodoni Moda (display) + DM Sans (text)</H>
+          <H>Type: DM Serif Display + Manrope + Montserrat Black</H>
           <p className="t-display">Display 92</p>
           <p className="t-h1 mt-3">Heading 1</p>
           <p className="t-h2 mt-3">Heading 2</p>
@@ -67,8 +69,12 @@ export default async function Styleguide({ params }: { params: Promise<{ locale:
           <span className="kicker-bar mt-6" aria-hidden />
           <p className="t-eyebrow mt-4">Kicker · Bomet County · 2022 · 2027</p>
           <p className="t-lead mt-3 max-w-[52ch]">
-            Lead paragraph, DM Sans, for the first lines under a headline.
+            Lead paragraph, Manrope, for the first lines under a headline.
           </p>
+          <p className="t-h1 mt-6">
+            Sauti Yetu. <span className="hl italic">Ngao Yetu.</span>
+          </p>
+          <p className="rally mt-4 text-2xl">#NgaoYaBomet · #SautiYetu</p>
           <p className="mt-3 max-w-[65ch]">
             Body text at 17px with a 1.6 line height and a 65-character measure.
           </p>
@@ -88,9 +94,9 @@ export default async function Styleguide({ params }: { params: Promise<{ locale:
           <div className="on-yellow mt-4 flex flex-wrap gap-3 p-6">
             <Button variant="onYellow">On yellow</Button>
           </div>
-          <div className="band-iron mt-4 flex flex-wrap gap-3 p-6">
-            <Button variant="onIron">On iron</Button>
-            <Button variant="outlineLight">Outline on iron</Button>
+          <div className="band-green mt-4 flex flex-wrap gap-3 p-6">
+            <Button variant="onGreen">On green</Button>
+            <Button variant="outlineLight">Outline on green</Button>
           </div>
         </section>
 
@@ -104,12 +110,24 @@ export default async function Styleguide({ params }: { params: Promise<{ locale:
         </section>
 
         <section>
-          <H>Marks: sleepers, corner ticks, caption bar</H>
-          <SleeperDivider />
-          <div className="bg-soft relative mt-8 max-w-sm p-8">
-            <CornerTicks />
-            <p className="caption-bar">A card with corner ticks and a caption bar.</p>
+          <H>Marks: emblem, simplified mark, lockups, beadwork band</H>
+          <div className="flex flex-wrap items-end gap-8">
+            <ShieldEmblem className="h-60 w-auto" />
+            <div className="band-green p-6">
+              <ShieldEmblem tone="white" className="h-60 w-auto" />
+            </div>
+            <ShieldMark className="h-16 w-8" />
           </div>
+          <div className="mt-8 flex flex-wrap gap-6">
+            <div className="border-rule border p-6">
+              <Lockup withParty />
+            </div>
+            <div className="band-green p-6">
+              <Lockup tone="dark" size="lg" />
+            </div>
+          </div>
+          <BeadBand className="mt-8" />
+          <p className="caption-bar mt-6">A caption beside a bead-red edge.</p>
         </section>
 
         <section>

@@ -3,6 +3,7 @@ import { alt, og } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CTABand } from "@/components/shared/CTABand";
 import { Commitments } from "@/components/kazi-iendelee/Commitments";
+import { Programmes } from "@/components/kazi-iendelee/Programmes";
 import { LetterFromSenator } from "@/components/kazi-iendelee/LetterFromSenator";
 import { SecondTermHero } from "@/components/kazi-iendelee/SecondTermHero";
 import { StoryScroller } from "@/components/kazi-iendelee/StoryScroller";
@@ -36,6 +37,7 @@ export default async function KaziIendeleePage({
       <SecondTermHero />
       <StoryScroller />
       <Commitments />
+      <Programmes />
       <WhyHim />
       <LetterFromSenator />
       <CTABand title={t("title")} body={t("body")} cta={t("cta")} href="/get-involved" />

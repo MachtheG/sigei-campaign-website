@@ -23,14 +23,14 @@ export function SourceBadge({
       <summary
         className={cn(
           "press inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 px-3 font-medium marker:hidden [&::-webkit-details-marker]:hidden",
-          tone === "light" ? "text-white/90 hover:bg-white/10" : "text-green hover:bg-iron/5",
+          tone === "light" ? "text-white/90 hover:bg-white/10" : "text-green hover:bg-ink/5",
         )}
       >
         <span aria-hidden className={cn("size-2", anyUnverified ? "bg-yellow" : "bg-green")} />
         {t("label")}
         <span className="text-xs opacity-85">({list.length})</span>
       </summary>
-      <ul className="border-rule text-iron mt-1 w-full space-y-3 border bg-white p-4 sm:absolute sm:z-20 sm:w-[22rem]">
+      <ul className="border-rule text-ink mt-1 w-full space-y-3 border bg-white p-4 sm:absolute sm:z-20 sm:w-[22rem]">
         {list.map((s) => (
           <li key={s.id}>
             <p className="leading-snug font-medium">{s.title}</p>

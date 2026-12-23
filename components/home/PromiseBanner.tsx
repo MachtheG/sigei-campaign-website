@@ -1,31 +1,31 @@
 import { useTranslations } from "next-intl";
-import { SleeperDivider } from "@/components/brand/SleeperDivider";
+import { BeadBand } from "@/components/brand/BeadBand";
 
-/** Splits "Sauti ya Bomet. Kazi Iendelee." into its two sentences; the second is set in italic. */
-const split = (line: string) => {
-  const i = line.indexOf(". ");
-  return i === -1 ? [line, ""] : [line.slice(0, i + 1), line.slice(i + 2)];
-};
-
-/** The campaign's one line (Checkpoint 2: option 3), said once on the page, on the full-width yellow band. */
+/** The second-term line, said once on the page, on the full-width yellow band (ink text only). */
 export function PromiseBanner() {
-  const t = useTranslations("common.promise");
-  const [sw1, sw2] = split(t("sw"));
+  const t = useTranslations("common.brand");
   return (
-    <section aria-label={t("en")} className="on-yellow">
-      <div className="shell py-12 sm:py-16">
-        <p
-          lang="sw"
-          className="font-display text-[clamp(2.25rem,1.3rem+4vw,4.5rem)] leading-[1.02] font-semibold"
-        >
-          <span className="block">{sw1}</span>
-          {sw2 && <span className="t-second text-green-deep block">{sw2}</span>}
+    <section aria-labelledby="second-term-line" className="on-yellow">
+      <div className="shell grid gap-6 py-12 sm:py-16 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-8">
+          <p className="t-eyebrow">{t("secondTermLabel")}</p>
+          <h2
+            id="second-term-line"
+            lang="sw"
+            className="font-display mt-3 text-[clamp(2.25rem,1.3rem+4vw,4.75rem)] leading-[1.02] italic"
+          >
+            “{t("secondTerm")}”
+          </h2>
+          <p lang="en" className="mt-4 text-lg font-semibold sm:text-xl">
+            {t("secondTermEn")}
+          </p>
+        </div>
+        <p className="rally text-lg md:col-span-4 md:text-right">
+          <span className="block">{t("hashtag1")}</span>
+          <span className="block">{t("hashtag2")}</span>
         </p>
-        <p lang="en" className="mt-4 text-lg font-semibold sm:text-xl">
-          {t("en")}
-        </p>
-        <SleeperDivider tone="iron" className="mt-8 max-w-[20rem]" />
       </div>
+      <BeadBand />
     </section>
   );
 }

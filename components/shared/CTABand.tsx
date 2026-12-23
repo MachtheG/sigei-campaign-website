@@ -16,11 +16,11 @@ type Props = {
   className?: string;
 };
 
-/** The page's one iron band, which hands the campaign to the visitor ("This campaign belongs to Bomet"). No photo: images appear once per page elsewhere. */
+/** The page's one ink band, which hands the campaign to the visitor ("This campaign belongs to Bomet"). No photo: images appear once per page elsewhere. */
 export function CTABand({ title, body, cta, href, ways, className }: Props) {
   const lines = Array.isArray(title) ? title : [title];
   return (
-    <section className={cn("band-iron", className)}>
+    <section className={cn("band-green", className)}>
       <div className="shell py-[var(--section)]">
         <SplitHeadline lines={lines} />
         {body && <p className="t-lead mt-5 max-w-[52ch] text-white/90">{body}</p>}
@@ -41,7 +41,10 @@ export function CTABand({ title, body, cta, href, ways, className }: Props) {
             ))}
           </ul>
         )}
-        <Link href={href} className={cn(buttonVariants({ variant: "onIron", size: "lg" }), "mt-8")}>
+        <Link
+          href={href}
+          className={cn(buttonVariants({ variant: "onGreen", size: "lg" }), "mt-8")}
+        >
           {cta}
         </Link>
       </div>

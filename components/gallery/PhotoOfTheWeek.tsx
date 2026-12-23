@@ -8,7 +8,7 @@ export function PhotoOfTheWeek({ photo, onOpen }: { photo: Photo; onOpen: () => 
   const t = useTranslations("gallery");
   const locale = useLocale();
   return (
-    <section aria-labelledby="gal-week" className="on-yellow border-iron border-y-2">
+    <section aria-labelledby="gal-week" className="on-yellow border-ink border-y-2">
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr] md:py-20 lg:px-8">
         <button
           type="button"
@@ -27,7 +27,7 @@ export function PhotoOfTheWeek({ photo, onOpen }: { photo: Photo; onOpen: () => 
           <h2 id="gal-week" className="t-h2">
             {t("week.title")}
           </h2>
-          <p className="text-iron/80 mt-4 text-lg">{pick(photo.caption, locale)}</p>
+          <p className="text-ink/80 mt-4 text-lg">{pick(photo.caption, locale)}</p>
         </div>
       </div>
     </section>

@@ -92,5 +92,16 @@
     "title": "Tembea na Bomet, 10 Agosti 2027",
     "body": "Toa ahadi yako na uje na mtu mmoja.",
     "cta": "Jiunge"
+  },
+  "programmes": {
+    "eyebrow": "Ngao kazini · The shield at work",
+    "title": "Programu tano zinazoonyesha ngao kazini",
+    "lead": "Njia zinazopendekezwa za kuifanya kazi ya Seneti ionekane katika kila wadi.",
+    "draftBanner": "RASIMU: programu zinazopendekezwa. Kila moja inasubiri idhini ya Seneta na ukaguzi wa kampeni kuhusu bajeti, Sheria ya Makosa ya Uchaguzi na idhini ya ulinzi wa data (Sheria ya Ulinzi wa Data 2019).",
+    "hesabu": "Kadi ya pesa ya kaunti ya ukurasa mmoja kila mwezi, kwa WhatsApp na SMS: kiasi ambacho Bomet ilipokea kupitia mgao wa mapato wa Seneti, na jinsi kilivyotumika.",
+    "barazas": "Mkutano wa hadhara katika kila wadi. Kila mmoja unaanza kwa ripoti ya dakika 10 na kumalizika kwa orodha ya maombi iliyorekodiwa, inayochapishwa baadaye pamoja na tarehe ya ufuatiliaji.",
+    "ripoti": "Kadi ya matokeo ya kila robo mwaka kuhusu miradi ya kaunti aliyoifuatilia au kuihoji: kwa wakati, imechelewa au imekwama. Inachapishwa kwa ajili ya mabaraza na kuwekwa kwenye tovuti hii.",
+    "seneta": "Viongozi wa wanafunzi kutoka kila kaunti ndogo wanaambatana na Seneta kwa siku moja katika Seneti.",
+    "shanga": "Shanga za kampeni (bangili, kamba za shingo, beji) zinazotengenezwa na vikundi vya akina mama vya hapa, na kulipiwa, si kutolewa bure."
   }
 }

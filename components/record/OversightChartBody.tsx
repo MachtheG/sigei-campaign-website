@@ -37,7 +37,7 @@ export default function OversightChartBody() {
                 background: "var(--bg)",
                 border: "1px solid var(--rule)",
                 borderRadius: 0,
-                color: "var(--iron)",
+                color: "var(--ink)",
               }}
               formatter={(v, name) => [
                 `${v} ${t("oversight.actions")}`,
@@ -64,7 +64,7 @@ export default function OversightChartBody() {
           <li key={p} className="inline-flex items-center gap-2">
             <span
               aria-hidden
-              className="border-iron/40 size-3 border"
+              className="border-ink/40 size-3 border"
               style={{ background: PILLAR_COLORS[p] }}
             />
             {t(`pillars.${p}`)}

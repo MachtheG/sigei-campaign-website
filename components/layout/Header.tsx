@@ -8,21 +8,22 @@ import { MenuButton } from "./MenuButton";
 import { NavLinks } from "./NavLinks";
 
 /**
- * Lean white header: lockup · six links (active one underlined in yellow) ·
- * 10.08.2027 (.ics) · EN/SW · Donate · Menu. The site's only blurred surface.
+ * Solid white header (the UDA logo sits on white only): shield lockup with the
+ * party logo past a thin rule · links (active one underlined in yellow) ·
+ * 10.08.2027 (.ics) · EN/SW · Donate · Menu.
  */
 export function Header() {
   const t = useTranslations("common");
   return (
-    <header className="border-rule text-iron sticky top-0 z-30 border-b bg-white/95 backdrop-blur">
+    <header className="border-rule text-ink sticky top-0 z-30 border-b bg-white">
       <div className="scroll-progress bg-yellow absolute inset-x-0 bottom-0 h-0.5" aria-hidden />
-      <div className="shell flex min-h-16 items-center gap-3 lg:min-h-20">
+      <div className="shell flex min-h-16 items-center gap-2 sm:gap-3 lg:min-h-20">
         <Link
           href="/"
           aria-label={`${t("site.name")}, ${t("site.role")}`}
           className="press mr-auto flex min-h-11 items-center"
         >
-          <Lockup />
+          <Lockup withParty />
         </Link>
         <nav aria-label={t("a11y.mainNav")} className="hidden xl:block">
           <NavLinks className="flex items-center gap-1" />
@@ -31,7 +32,7 @@ export function Header() {
           href="/api/election.ics"
           download
           aria-label={t("navNew.calendar")}
-          className="decoration-yellow hidden min-h-11 items-center px-1 text-sm font-semibold tabular-nums underline decoration-2 underline-offset-4 md:inline-flex"
+          className="decoration-yellow hidden min-h-11 items-center px-1 text-sm font-semibold tabular-nums underline decoration-2 underline-offset-4 md:inline-flex xl:hidden 2xl:inline-flex"
         >
           10.08.2027
         </a>

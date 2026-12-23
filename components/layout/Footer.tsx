@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Lockup } from "@/components/brand/Lockup";
-import { SleeperDivider } from "@/components/brand/SleeperDivider";
+import { BeadBand } from "@/components/brand/BeadBand";
 import { Link } from "@/lib/i18n/navigation";
 import { SOCIALS } from "@/lib/nav";
 import { LiteToggle } from "./LiteToggle";
@@ -28,17 +28,26 @@ const TAKE_PART = [
 const linkCls =
   "press inline-flex min-h-11 items-center text-white/90 underline-offset-4 hover:text-yellow hover:underline";
 
-/** Explore + Take part columns, photo credits and the draft-content note (Reference A pattern). */
+/** The green footer under a beadwork band: lockup, party line and hashtags, Explore + Take part columns, photo credits and the draft-content note. */
 export function Footer() {
   const t = useTranslations("common");
   return (
-    <footer className="band-iron">
-      <SleeperDivider />
+    <footer className="band-green">
+      <BeadBand />
       <div className="shell grid gap-10 py-14 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           <Lockup tone="dark" size="lg" />
           <p className="mt-4 max-w-[42ch] text-white/85">
             {t("site.name")} · {t("site.role")}
+          </p>
+          <p lang="sw" className="font-display mt-5 text-2xl text-white">
+            {t("brand.slogan1")} <span className="text-yellow italic">{t("brand.slogan2")}</span>
+          </p>
+          <p className="rally text-yellow mt-2 text-sm">
+            {t("brand.hashtag1")} · {t("brand.hashtag2")}
+          </p>
+          <p className="mt-3 text-sm font-bold tracking-[0.12em] text-white uppercase">
+            {t("brand.party")}
           </p>
           <p className="mt-4 max-w-[42ch] text-sm text-white/85">{t("footer.draftNote")}</p>
           <div className="mt-5">

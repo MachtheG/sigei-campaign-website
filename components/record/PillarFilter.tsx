@@ -24,7 +24,7 @@ export function PillarFilter() {
             onClick={() => setPillar(p)}
             className={cn(
               "press min-h-11 shrink-0 px-4 text-sm font-semibold",
-              pillar === p ? "bg-yellow text-iron" : "bg-soft text-iron hover:bg-iron/10",
+              pillar === p ? "bg-yellow text-ink" : "bg-soft text-ink hover:bg-ink/10",
             )}
           >
             {t(`pillars.${p}`)}

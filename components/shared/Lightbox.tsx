@@ -49,7 +49,7 @@ export function Lightbox({ photos, startIndex, onClose }: Props) {
       onClose={onClose}
       onKeyDown={onKey}
       aria-label={pick(photo.alt, locale)}
-      className="bg-iron backdrop:bg-iron fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none p-0 text-white"
+      className="bg-ink backdrop:bg-ink fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none p-0 text-white"
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between p-3">

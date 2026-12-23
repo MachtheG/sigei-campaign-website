@@ -19,16 +19,16 @@ export function RecordTimeline() {
       <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
         <SectionHeading id="rec-timeline" title={t("timeline.title")} lead={t("timeline.lead")} />
         <ol className="relative mt-12 space-y-8 pl-8 sm:pl-12">
-          {/* The line: two green rails that draw in once (still under reduced motion and Lite). */}
+          {/* The centre ridge: one green line that draws in once (still under reduced motion and Lite). */}
           <span
             aria-hidden
-            className="track-draw track-down border-green absolute top-0 bottom-0 left-2 w-[10px] border-x-[3px] sm:left-4"
+            className="track-draw track-down bg-green absolute top-0 bottom-0 left-[11.5px] w-[3px] sm:left-[19.5px]"
           />
           {events.map((e) => (
             <li key={e.slug} data-pillars={e.pillar} className="relative">
               <span
                 aria-hidden
-                className="border-green absolute top-3 -left-[29px] size-5 rounded-full border-[3px] bg-white sm:-left-[37px]"
+                className="border-green absolute top-3 -left-[29px] size-5 rotate-45 border-[3px] bg-white sm:-left-[37px]"
               />
               <Reveal className="grid overflow-hidden bg-white sm:grid-cols-[13rem_1fr]">
                 <SenatorImage

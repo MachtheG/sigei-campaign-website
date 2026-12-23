@@ -60,7 +60,7 @@ export function ContactForm() {
       <Honeypot register={register("website")} />
       <ConsentField register={register("consent")} error={err("consent")} />
       {(state === "error" || state === "rate") && (
-        <p role="alert" className="text-brick font-semibold">
+        <p role="alert" className="text-bead font-semibold">
           {e(state === "rate" ? "errors.rate" : "errors.server")}
         </p>
       )}

@@ -4,14 +4,15 @@
     "description": "Sen. Wakili Hillary Sigei, Senator for Bomet: the record, the story and the draft plan for a second term in the 10 August 2027 election."
   },
   "hero": {
-    "eyebrow": "Bomet County · 2022 · 2027",
-    "line1": "Seneta Wakili",
-    "line2": "Hillary Sigei.",
-    "taglineSw": "Mtoto wa Bomet, anaomba muhula wa pili.",
-    "tagline": "A son of Bomet, asking for a second term.",
+    "eyebrow": "Senator · Bomet County · 2022–2027",
+    "line1": "Sauti Yetu.",
+    "line2": "Ngao Yetu.",
+    "taglineSw": "Seneta ana kazi mbili: kuisemea Bomet jijini Nairobi, na kulinda pesa na ugatuzi ambavyo ni mali ya Bomet. Sigei anafanya zote mbili.",
+    "tagline": "“Our voice. Our shield.” A senator has two jobs: to speak for Bomet in Nairobi, and to guard the money and devolution that belong to Bomet. Sigei does both.",
     "ctaRecord": "See the record",
     "ctaPledge": "Pledge your support",
-    "proofLabel": "The record at a glance"
+    "proofLabel": "The record at a glance",
+    "name": "Seneta Wakili Hillary Sigei"
   },
   "proof": {
     "chair": "Chair, Senate Justice Committee",
@@ -91,5 +92,21 @@
     "title": "Join the work for Bomet",
     "body": "Pledge your support, volunteer, or share this site with someone in Bomet.",
     "cta": "Get involved"
+  },
+  "idea": {
+    "eyebrow": "Wazo · The idea",
+    "title": "Ngao: the shield",
+    "body1": "The traditional long shield is the mark of the protector who stands in front of his people. That is the Senate's work: it decides how much money reaches the county, and checks how it is spent.",
+    "body2": "The beadwork band across the shield is the people of Bomet: women's beadwork, family colours, community. The shield protects them, and their voice is woven into it.",
+    "pillarsLabel": "Four parts of the job",
+    "sauti": "Voice: Bomet's questions taken to the Senate floor.",
+    "ngao": "Shield: guarding the county's share and devolution.",
+    "hesabu": "Accounts: every shilling explained to the voter.",
+    "mashinani": "Grassroots: Senate work brought back to the wards.",
+    "partsLabel": "Reading the emblem",
+    "ridge": "The centre ridge: integrity, broken only where the people's band crosses it.",
+    "band": "The beadwork band: the people of Bomet.",
+    "star": "The guiding star: keeping watch over the county's share.",
+    "leaves": "The tea leaves: Bomet's livelihood, held safe at the base."
   }
 }

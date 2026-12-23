@@ -22,7 +22,7 @@ export function SectionHeading({
       <Tag
         id={id}
         className={cn(
-          "reli-heading",
+          "ngao-heading",
           Tag === "h1" ? "t-h1" : "t-h2",
           tone === "light" && "text-white",
         )}

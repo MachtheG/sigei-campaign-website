@@ -92,5 +92,16 @@
     "title": "Walk with Bomet, 10 August 2027",
     "body": "Make your pledge and bring one person with you.",
     "cta": "Get involved"
+  },
+  "programmes": {
+    "eyebrow": "Ngao kazini · The shield at work",
+    "title": "Five programmes that show the shield at work",
+    "lead": "Proposed ways to make the Senate's work visible in every ward.",
+    "draftBanner": "DRAFT: proposed programmes. Each awaits the Senator's approval and the campaign's checks on budget, the Election Offences Act and data-protection consent (Data Protection Act 2019).",
+    "hesabu": "A monthly one-page county money card by WhatsApp and SMS: what Bomet received through the Senate's revenue allocation, and what it was spent on.",
+    "barazas": "A town hall in every ward. Each opens with a 10-minute report and ends with a recorded list of asks, posted afterwards with a follow-up date.",
+    "ripoti": "A quarterly scorecard of county projects he has tracked or questioned: on time, delayed or stalled. Printed for barazas and posted on this website.",
+    "seneta": "Student leaders from each sub-county shadow the Senator for a day at the Senate.",
+    "shanga": "Campaign beadwork (wristbands, lanyards, badges) made by local women's groups, and paid for, not donated."
   }
 }

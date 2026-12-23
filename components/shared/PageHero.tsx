@@ -1,35 +1,33 @@
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
+import { BeadBand } from "@/components/brand/BeadBand";
 import { FramedLandscape } from "./FramedLandscape";
 
 type Props = {
   /** Message namespace holding hero.title / hero.lead (and optional hero.eyebrow). */
   ns: string;
-  /** Optional landscape, framed on a yellow block beside the title (each photo once per page). */
+  /** Optional photo, framed on a Ngao-green panel beside the title (each photo once per page). */
   image?: string;
   eyebrow?: string;
   children?: React.ReactNode;
 };
 
 /**
- * Inner-page opening on white: kicker bar, eyebrow, title, lead. With a landscape,
- * a flat yellow block holds the framed photo (right on md, below on phones);
- * without one, a yellow rule closes the hero.
+ * Inner-page opening on white: beadwork strip, eyebrow, title, lead. With a photo,
+ * a flat Ngao-green panel holds it (right on md, below on phones); without one,
+ * a beadwork band closes the hero.
  */
 export function PageHero({ ns, image, eyebrow, children }: Props) {
   const t = useTranslations(ns);
   return (
     <section
       aria-labelledby="page-title"
-      className={cn(
-        "relative isolate overflow-hidden bg-white",
-        !image && "border-yellow border-b-[6px]",
-      )}
+      className={cn("relative isolate overflow-hidden bg-white")}
     >
       {image && (
         <span
           aria-hidden
-          className="bg-yellow absolute inset-x-0 bottom-0 -z-10 h-56 md:inset-y-0 md:right-0 md:left-auto md:h-auto md:w-[44%]"
+          className="bg-green-deep absolute inset-x-0 bottom-0 -z-10 h-56 md:inset-y-0 md:right-0 md:left-auto md:h-auto md:w-[44%]"
         />
       )}
       <div
@@ -53,11 +51,12 @@ export function PageHero({ ns, image, eyebrow, children }: Props) {
             sizes="(min-width: 768px) 36vw, 92vw"
             priority
             ratio="aspect-[4/3]"
-            tone="onYellow"
+            tone="dark"
             className="md:col-span-5"
           />
         )}
       </div>
+      {!image && <BeadBand />}
     </section>
   );
 }

@@ -30,7 +30,7 @@ export function StatCard({ stat, className, tone = "paper" }: Props) {
       className={cn(
         "flex scroll-mt-32 flex-col gap-2.5 border-2 p-5 sm:p-6",
         tone === "onYellow"
-          ? "border-iron bg-white"
+          ? "border-ink bg-white"
           : tone === "paper"
             ? "border-rule bg-white"
             : "border-rule bg-soft",

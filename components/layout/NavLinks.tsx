@@ -33,7 +33,7 @@ export function NavLinks({
                 "press inline-flex min-h-11 items-center font-semibold whitespace-nowrap",
                 large
                   ? "font-display border-rule text-green-deep w-full border-b py-2 text-3xl font-semibold"
-                  : "text-iron hover:after:bg-rule relative px-2 text-[0.9375rem] after:absolute after:inset-x-2 after:bottom-1.5 after:h-[3px]",
+                  : "text-ink hover:after:bg-rule relative px-2 text-[0.9375rem] after:absolute after:inset-x-2 after:bottom-1.5 after:h-[3px]",
                 large &&
                   active &&
                   "decoration-yellow underline decoration-[6px] underline-offset-[10px]",

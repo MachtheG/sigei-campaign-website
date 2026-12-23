@@ -1,13 +1,13 @@
 import { useLocale } from "next-intl";
-import { CornerTicks } from "@/components/brand/CornerTicks";
+import { BeadBand } from "@/components/brand/BeadBand";
 import { getPhoto } from "@/data/photos";
 import { pick } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { Landscape } from "./Landscape";
 
 /**
- * A landscape in an iron frame with yellow corner ticks, and its honest caption
- * and credit under a yellow caption bar. Used where text used to sit over a photo.
+ * A photo in a thin frame resting on a beadwork band, and its honest caption and
+ * credit beside a bead-red edge. Used where text used to sit over a photo.
  */
 export function FramedLandscape({
   id,
@@ -25,30 +25,30 @@ export function FramedLandscape({
   ratio?: string;
   position?: string;
   className?: string;
-  /** "onYellow": the caption may sit on a yellow block, so it is iron with an iron bar. */
+  /** "dark": on a green band, so the frame and caption are white. "onYellow": ink caption. */
   tone?: "light" | "dark" | "onYellow";
 }) {
   const locale = useLocale();
   const photo = getPhoto(id);
   return (
     <figure className={cn("relative", className)}>
-      <div className="relative">
-        <CornerTicks tone={tone === "onYellow" ? "iron" : "yellow"} />
+      <div className={cn("border-2", tone === "dark" ? "border-white" : "border-ink")}>
         <Landscape
           id={id}
           sizes={sizes}
           priority={priority}
           position={position}
-          className={cn("border-2", tone === "dark" ? "border-white" : "border-iron", ratio)}
+          className={ratio}
         />
+        <BeadBand />
       </div>
       <figcaption
         className={cn(
           "caption-bar mt-3 text-sm",
           tone === "dark"
-            ? "text-white/85"
+            ? "border-yellow text-white/85"
             : tone === "onYellow"
-              ? "border-iron text-iron"
+              ? "border-ink text-ink"
               : "text-muted",
         )}
       >

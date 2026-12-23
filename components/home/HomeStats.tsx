@@ -12,20 +12,20 @@ export function HomeStats() {
   const t = useTranslations("home.stats");
   const picked = IDS.map((id) => stats.find((s) => s.id === id)!);
   return (
-    <section aria-labelledby="home-stats" className="on-yellow">
+    <section aria-labelledby="home-stats" className="bg-soft">
       <div className="shell py-[var(--section)]">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <SplitHeadline id="home-stats" lines={[t("line1"), t("line2")]} />
-          <p className="max-w-[34ch] font-medium">{t("lead")}</p>
+          <p className="text-muted max-w-[34ch] font-medium">{t("lead")}</p>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {picked.map((s) => (
-            <StatCard key={s.id} stat={s} tone="onYellow" />
+            <StatCard key={s.id} stat={s} tone="paper" />
           ))}
         </div>
         <Link
           href="/record"
-          className={buttonVariants({ variant: "onYellow", size: "lg", className: "mt-8" })}
+          className={buttonVariants({ variant: "accent", size: "lg", className: "mt-8" })}
         >
           {t("cta")}
         </Link>

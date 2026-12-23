@@ -19,7 +19,7 @@ export function ConsentField({
           type="checkbox"
           {...register}
           aria-invalid={!!error}
-          className="mt-1 size-6 shrink-0 accent-[var(--iron)]"
+          className="mt-1 size-6 shrink-0 accent-[var(--ink)]"
         />
         <span className="text-[0.95rem]">
           {t("label")}{" "}
@@ -29,7 +29,7 @@ export function ConsentField({
         </span>
       </label>
       {error && (
-        <p role="alert" className="text-brick mt-1 text-sm font-semibold">
+        <p role="alert" className="text-bead mt-1 text-sm font-semibold">
           {error}
         </p>
       )}

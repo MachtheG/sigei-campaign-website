@@ -17,7 +17,7 @@ export function EntryCard({ n, title, body, cta, href, className }: Props) {
       href={href}
       className={cn(
         "press group border-rule border-t-yellow flex min-h-56 flex-col gap-3 border-2 border-t-[6px] bg-white p-6 sm:p-8",
-        "hover:border-iron hover:border-t-yellow",
+        "hover:border-ink hover:border-t-yellow",
         className,
       )}
     >
@@ -26,7 +26,7 @@ export function EntryCard({ n, title, body, cta, href, className }: Props) {
         {title}
       </span>
       <span className="text-muted">{body}</span>
-      <span className="text-iron decoration-yellow mt-auto font-semibold underline decoration-2 underline-offset-4">
+      <span className="text-ink decoration-yellow mt-auto font-semibold underline decoration-2 underline-offset-4">
         {cta}{" "}
         <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
           →

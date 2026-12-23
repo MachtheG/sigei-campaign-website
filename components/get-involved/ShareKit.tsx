@@ -14,13 +14,13 @@ export function ShareKit() {
         text={text}
         url={url}
         label={t("button")}
-        className="border-iron bg-iron hover:!text-iron border-2 !text-white hover:bg-white"
+        className="border-ink bg-ink hover:!text-ink border-2 !text-white hover:bg-white"
       />
       <a
         href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="press border-iron text-iron inline-flex min-h-11 items-center border-2 px-4 font-semibold hover:bg-white"
+        className="press border-ink text-ink inline-flex min-h-11 items-center border-2 px-4 font-semibold hover:bg-white"
       >
         WhatsApp ↗
       </a>
@@ -28,7 +28,7 @@ export function ShareKit() {
         href={`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="press border-iron text-iron inline-flex min-h-11 items-center border-2 px-4 font-semibold hover:bg-white"
+        className="press border-ink text-ink inline-flex min-h-11 items-center border-2 px-4 font-semibold hover:bg-white"
       >
         X ↗
       </a>

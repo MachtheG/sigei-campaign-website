@@ -19,18 +19,14 @@ export function LiteToggle({ tone = "default" }: { tone?: "default" | "light" })
         <span
           className={cn(
             "relative h-7 w-12 border-2 transition-colors",
-            lite
-              ? "border-iron bg-yellow"
-              : tone === "light"
-                ? "border-white/70"
-                : "border-iron/60",
+            lite ? "border-ink bg-yellow" : tone === "light" ? "border-white/70" : "border-ink/60",
           )}
         >
           <span
             className={cn(
               "absolute top-0.5 left-0.5 size-5 transition-transform",
-              tone === "light" ? "bg-white" : "bg-iron/60",
-              lite && "!bg-iron translate-x-5",
+              tone === "light" ? "bg-white" : "bg-ink/60",
+              lite && "!bg-ink translate-x-5",
             )}
           />
         </span>

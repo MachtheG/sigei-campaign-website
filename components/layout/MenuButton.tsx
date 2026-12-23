@@ -11,10 +11,11 @@ export function MenuButton() {
       type="button"
       onClick={openMenu}
       aria-haspopup="dialog"
-      className="press border-iron/30 hover:border-iron text-iron inline-flex min-h-11 items-center gap-2 border-2 px-4 text-sm font-semibold"
+      className="press border-ink/30 hover:border-ink text-ink inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border-2 px-3 text-sm font-semibold sm:px-4"
     >
-      <Menu aria-hidden className="size-4" />
-      {t("menu")}
+      <Menu aria-hidden className="size-5 sm:size-4" />
+      {/* Phones: icon only, so the shield lockup and the UDA logo keep their room. */}
+      <span className="sr-only sm:not-sr-only">{t("menu")}</span>
     </button>
   );
 }

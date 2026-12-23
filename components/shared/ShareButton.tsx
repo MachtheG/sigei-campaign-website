@@ -44,7 +44,7 @@ export function ShareButton({ text, url, className, label, tone = "default" }: P
       onClick={onClick}
       className={cn(
         "press inline-flex min-h-11 items-center gap-2 px-4 text-sm font-semibold",
-        tone === "light" ? "text-white hover:bg-white/10" : "text-green hover:bg-iron/5",
+        tone === "light" ? "text-white hover:bg-white/10" : "text-green hover:bg-ink/5",
         className,
       )}
     >

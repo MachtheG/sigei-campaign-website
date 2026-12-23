@@ -18,8 +18,8 @@ Only items the campaign owns are listed here. Research items still open are in `
 
 ## Brand & party
 
-- UDA logo files and the official UDA yellow hex (`#f5b800` is a stand-in).
-- Written confirmation that the party logo may be used.
+- The official UDA logo (`public/images/bomet/uda-logo.png`) is in the header at the campaign's request (23 December 2026). Keep the party's written confirmation of use on file, and send a vector (SVG) version if one exists: the PNG supplied is 512 px.
+- **Before any of the five Ngao programmes is offered to voters** (Hesabu ya Bomet, Sauti Mashinani Barazas, Ripoti ya Ngao, Seneta wa Siku, Shanga za Ngao; all marked Draft on /kazi-iendelee): the Senator's approval, a budget, a check against the Election Offences Act (Shanga za Ngao especially), and data-protection consent for any WhatsApp or SMS list (Data Protection Act 2019).
 - Party offices and roles held (`/party`), and the UDA programmes relevant to Bomet, each with an official source.
 
 ## Official contacts and legal
@@ -34,7 +34,7 @@ Only items the campaign owns are listed here. Research items still open are in `
 
 - The Senator's sign-off on each of the six Kazi Iendelee priorities (all marked Draft).
 - The Senator to edit and sign the "Letter from the Senator" (draft; signature placeholder).
-- Native Kiswahili review of the slogans, letter, story chapters, the new timeline entries and the new photo captions (events-speaking, media-interview, community-sports).
+- Native Kiswahili review of the slogans, letter, story chapters, the new timeline entries, the new photo captions (events-speaking, media-interview, community-sports), and the Ngao copy: the hero line, "Ngao: the shield" section, emblem legend, rally call lead and the five programmes.
 
 ## Facts only the campaign can supply
 

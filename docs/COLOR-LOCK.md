@@ -1,50 +1,80 @@
 # Colour lock
 
-## Current: the Reli palette (branch `rebrand/reli`, December 2026)
+## Current: the Ngao palette (branch `rebrand/ngao`, December 2026)
+
+Source: the campaign's brand identity, theme "Ngao" (shield, beads, party). Tokens live in
+`app/globals.css`; `npm run check:colors` fails on any colour outside this list.
+
+| Token                     | Hex     | Use                                       |
+| ------------------------- | ------- | ----------------------------------------- |
+| `green-deep` (Ngao Green) | #0B4F2E | headings, dark bands, the footer          |
+| `green` (UDA Green)       | #0B7A3B | links, icons, the ridge                   |
+| `yellow` (UDA Yellow)     | #FFC20E | the highlighter bar, buttons, highlights  |
+| `bead` (Bead Red)         | #B23A2E | labels and thin edges only, never a fill  |
+| `ink`                     | #141A16 | body text; the only text colour on yellow |
+| `white`                   | #FFFFFF | background                                |
+| `yellow-deep`             | #E0A800 | pressed buttons                           |
+| `soft` (mist)             | #F4F6F1 | cards and quiet sections                  |
+| `muted`                   | #4F5B53 | secondary text                            |
+| `rule`                    | #E3E8E1 | hairlines                                 |
+
+Contrast (WCAG): ink on white 17.7, ink on yellow 10.9, Ngao green on white 9.7,
+white on Ngao green 9.7, yellow on Ngao green 6.0, bead red on white 5.9, UDA green on
+white 5.4, muted on white 7.1. Bead red (3.7) and UDA green (3.4) fail on yellow, so a
+guard in `globals.css` turns any green, muted or bead text on yellow into ink.
+
+Type: DM Serif Display 400 (headings, his name, the slogan; italic for the highlighted
+phrase), Manrope (text, numbers, forms), Montserrat 800–900 uppercase (`.rally`: hashtags,
+stats, calls to action). The signature is `.hl`, a yellow highlighter bar behind the key
+phrase ("Ngao Yetu.").
+
+The official UDA logo is used as supplied, on white only (the header), with clear space at
+least the height of its "UDA" letters. Never on the yellow or green bands, recoloured or cropped.
+
+## Previous: the Reli palette (branch `rebrand/reli`, December 2026)
 
 The site uses only these ten colours. `app/globals.css` clears Tailwind's default palette (`--color-*: initial`), and `npm run check:colors` fails on any other hex or colour class in `app/`, `components/` or `lib/`.
 
-| Class | Hex | Role |
-| --- | --- | --- |
-| `white` | `#FFFFFF` | Page ground |
-| `soft` | `#FFF9E0` | Cards, placeholders |
-| `yellow` | `#FFC20E` | Hero block, primary buttons, promise, stats and countdown bands, next station, focus halo, selection |
-| `yellow-deep` | `#E0A800` | Pressed yellow |
-| `green` | `#0B7A3B` | Rails, completed stations, links |
-| `green-deep` | `#0B4F2E` | Headings, figures |
-| `iron` | `#22272A` | Body text; the iron CTA band and the footer |
-| `brick` | `#8C5A3C` | Kickers, form errors |
-| `muted` | `#5B625E` | Secondary text |
-| `rule` | `#ECE6D6` | Hairlines |
+| Class         | Hex       | Role                                                                                                 |
+| ------------- | --------- | ---------------------------------------------------------------------------------------------------- |
+| `white`       | `#FFFFFF` | Page ground                                                                                          |
+| `soft`        | `#FFF9E0` | Cards, placeholders                                                                                  |
+| `yellow`      | `#FFC20E` | Hero block, primary buttons, promise, stats and countdown bands, next station, focus halo, selection |
+| `yellow-deep` | `#E0A800` | Pressed yellow                                                                                       |
+| `green`       | `#0B7A3B` | Rails, completed stations, links                                                                     |
+| `green-deep`  | `#0B4F2E` | Headings, figures                                                                                    |
+| `iron`        | `#22272A` | Body text; the iron CTA band and the footer                                                          |
+| `brick`       | `#8C5A3C` | Kickers, form errors                                                                                 |
+| `muted`       | `#5B625E` | Secondary text                                                                                       |
+| `rule`        | `#ECE6D6` | Hairlines                                                                                            |
 
 Rules: flat colour only (no gradients, glow or shadows). Never yellow text on white. On yellow, text is iron or green-deep; a stylesheet guard darkens green, muted and brick text inside `.on-yellow`. One iron band per page; when a page ends on it, white space separates it from the footer. Photos are never tinted.
 
 Contrast (WCAG 2.2, normal text needs 4.5:1):
 
-| Pair | Ratio | |
-| --- | --- | --- |
-| iron on white | 15.1:1 | pass |
-| iron on soft | 14.3:1 | pass |
-| iron on yellow | 9.3:1 | pass |
-| green-deep on white | 9.7:1 | pass |
-| green-deep on yellow | 6.0:1 | pass |
-| green on white | 5.4:1 | pass |
-| green on soft | 5.1:1 | pass |
-| brick on white | 5.8:1 | pass |
-| brick on soft | 5.5:1 | pass |
-| muted on white | 6.3:1 | pass |
-| muted on soft | 5.9:1 | pass |
-| white on iron | 15.1:1 | pass |
-| yellow on iron | 9.3:1 | pass |
-| green on yellow | 3.4:1 | **fail: not used for text** |
-| muted on yellow | 3.9:1 | **fail: not used for text** |
-| brick on yellow | 3.6:1 | **fail: not used for text** |
-| yellow on white | 1.6:1 | **fail: not used for text** |
+| Pair                 | Ratio  |                             |
+| -------------------- | ------ | --------------------------- |
+| iron on white        | 15.1:1 | pass                        |
+| iron on soft         | 14.3:1 | pass                        |
+| iron on yellow       | 9.3:1  | pass                        |
+| green-deep on white  | 9.7:1  | pass                        |
+| green-deep on yellow | 6.0:1  | pass                        |
+| green on white       | 5.4:1  | pass                        |
+| green on soft        | 5.1:1  | pass                        |
+| brick on white       | 5.8:1  | pass                        |
+| brick on soft        | 5.5:1  | pass                        |
+| muted on white       | 6.3:1  | pass                        |
+| muted on soft        | 5.9:1  | pass                        |
+| white on iron        | 15.1:1 | pass                        |
+| yellow on iron       | 9.3:1  | pass                        |
+| green on yellow      | 3.4:1  | **fail: not used for text** |
+| muted on yellow      | 3.9:1  | **fail: not used for text** |
+| brick on yellow      | 3.6:1  | **fail: not used for text** |
+| yellow on white      | 1.6:1  | **fail: not used for text** |
 
 Chart series (`lib/pillars.ts`) use palette colours only, ordered so stacked neighbours differ in lightness, with white separators and a labelled legend.
 
 The sections below are the history before the Reli look.
-
 
 The current tokens, recorded before the redesign changes anything. The refined palette is proposed at Checkpoint 2 and recorded here once approved.
 
